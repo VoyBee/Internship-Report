@@ -26,7 +26,7 @@ chapter: false
 
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From 7/09/2026 to 14/12/2026
+&emsp; **Internship Duration:** From 14/09/2026 to 14/12/2026
 
 <p align="center">
   <img src="/Internship-Report/images/IMG_6933.png" alt="Ảnh đại diện" width="500">
