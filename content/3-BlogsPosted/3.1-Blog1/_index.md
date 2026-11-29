@@ -8,7 +8,7 @@ pre: " <b> 3.1. </b> "
 
 # Do users' files really have to go through API Gateway and Lambda?
 
-**Original post (AWS Study Group):** [TO FILL: paste the Facebook post link for Blog 1]
+**Original post (AWS Study Group):** https://www.facebook.com/groups/660548818043427/?multi_permalinks=2353265595438399
 
 When building the photo upload feature for my project, I picked the most familiar approach: the browser converts the image to base64, sends it through API Gateway, and Lambda receives it and saves it to S3. This worked fine for small images until I asked myself: if users take photos with their phones, several MB each, can the system still cope, and what am I paying Lambda to do? That question led me to S3 Presigned URLs and asynchronous image processing.
 
