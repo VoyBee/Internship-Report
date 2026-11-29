@@ -1,115 +1,73 @@
 ---
 title: "Proposal"
-date: 2024-01-01
-weight: 2
+date: 2026-11-29
+weight: 1
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
+# Proposal
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+### 1. Problem and solution overview
 
-### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+Move-in inspection reports and electricity and water meter readings are a common source of disputes between a boarding-house landlord and a tenant, because both rely on photos and numbers that one party can alter later. RoomLedger is a web application for managing rental rooms for three roles (administrator, landlord, tenant), built on AWS serverless services: CloudFront, API Gateway, Lambda (.NET 8), RDS PostgreSQL, Cognito, S3, Step Functions, Bedrock and SES. The core idea is that the photos in a move-in report are locked with S3 Object Lock once both parties confirm, with SHA-256 verification from upload to sealing. This is a team project with a backend (.NET 8), a frontend (Angular) and infrastructure as code (AWS CDK, C#).
 
-### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+### 2. Goals and scope
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+**Goals:** store move-in photos as evidence that cannot be modified or deleted once both parties confirm; record meter readings together with meter photos; issue transparent invoices; and provide an audit trail and monitoring for operators.
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+**In scope (based on the current APIs):** property and room management; versioned contracts, with tenants invited by link and confirming the terms together; move-in inspection (open a report, upload photos, remove photos before locking, enter opening meter readings, confirm and lock); monthly meter readings with AI reading of meter photos and landlord confirmation; invoices (bulk creation, sending, dispute, marking as paid) and the landlord's payment information; ending a tenancy and room transfer; email notifications through SES; CloudTrail, GuardDuty, CloudWatch and AWS Budgets.
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+**Out of scope:** the old move-out flow (move-out report, deposit-deduction review, settlement, PDF export) has been removed from the source code. PDF export of the move-in report is treated as a stretch goal if time allows.
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+### 3. The problem to solve
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+A move-in photo is easy to dispute: it may have been taken later, taken elsewhere or edited. A meter reading is written by one party, so the other has nothing to check it against. The solution stores photos write-once, verifies integrity with SHA-256, records every access and applies per-record authorization.
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+### 4. Preliminary solution architecture
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+**[ARCHITECTURE DIAGRAM TO BE INSERTED]** `![RoomLedger architecture on AWS](/Internship-Report/images/5-Workshop/5.2-Architecture/architecture-en.png)`
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+CloudFront is the single entry point for the web app: a private S3 bucket readable only by CloudFront through OAC, and the `/api/*` path forwarded to API Gateway (not cached, Authorization header preserved). API Gateway uses a Cognito authorizer for both User Pools; only the health-check endpoint and the invitation preview need no token. AWS WAF Regional is attached to it. The `api` Lambda runs inside a VPC (two private subnets, no NAT, no Internet Gateway) and signs in to RDS PostgreSQL 16 with an IAM token.
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+Photos are uploaded directly to the incoming bucket with a presigned URL that includes the SHA-256, and S3 verifies the checksum on receipt. Business events travel through the outbox bucket and EventBridge: `photo-ingest` pushes photos to an SQS queue for `photo-derive` (HEIC to JPEG, thumbnail, GPS removal). When a report is locked, the `evidence-seal` Lambda verifies the SHA-256, copies the photo to the evidence bucket (Object Lock, versioning, KMS) and verifies it again. Meter photos go through Step Functions: `meter-prepare`, `read-document` (calls Bedrock Converse with Claude Haiku 5.5 through an `au.*` inference profile) and `meter-persist`. The `notify` Lambda sends email through SES. CloudTrail records data events of the evidence bucket, GuardDuty detects anomalies, CloudWatch collects logs and alarms, and AWS Budgets controls cost. Everything runs in ap-southeast-2. See section 5.2 for details.
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+### 5. Plan and timeline
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+The milestones below are taken from migration names and update notes in the source code.
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+| Phase | Output | Date |
+| --- | --- | --- |
+| Data schema | Initial migration | 06 Nov |
+| Move-in inspection | Open a report, upload photos, remove photos before locking, confirm and lock | 08 – 11 Nov |
+| Opening meter readings | Both parties enter readings at move-in | 10 Nov |
+| Monitoring | ObservabilityStack: dashboard and alarms | 17 Nov |
+| Ending a tenancy, landlord payment info | Contract states ACTIVE, MOVING_OUT, SETTLED; landlord payment information | 26 Nov |
+| AI meter reading and notifications | AiStack, notify Lambda; on 29 Nov the model changed to Claude Haiku 5.5, the prompts were tightened and an AI reading of zero is always sent for review | 27 – 29 Nov, not yet run for real, waiting for Bedrock model access and SES verification |
+| Payment proof and opening condition | Invoice payment proof, opening photos and readings of a tenancy (migrations `Md10_InvoicePaymentProof`, `Md11_TenancyOpeningPhotos`) | 28 – 29 Nov |
+| AWS deployment | 8 `roomledger-dev-*` stacks deployed: network, data, auth, observability (20 Nov), security, storage (22 Nov), workflow (23 Nov), api (26 Nov); stacks were updated again on 27 Nov | 20 – 27 Nov |
+| Testing and finishing | Scenarios K1–K8, demo, report | 30 Nov – 14 Dec |
 
-Total: $0.7/month, $8.40/12 months
+### 6. Budget and cost estimation
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+**[TO BE FILLED]** Usage assumptions (number of users, requests, photos and AI calls per month), Region ap-southeast-2, unit USD, before tax.
 
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+| Item | Monthly cost (USD) |
+| --- | --- |
+| Workload estimate on AWS Pricing Calculator | **[TO BE FILLED]** |
+| AWS Budgets limit set in the infrastructure (default) | 100 |
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+AWS Budgets alerts when actual spend reaches 20%, 50% and 80% of the limit and when the forecast exceeds 100%. According to the description in the source code, the number of CloudWatch alarms exceeds the 10 free alarms, so they are billed. Step Functions Standard is charged per state transition of every uploaded photo, and Bedrock per meter photo; the team treats both as estimates, not yet measured. RDS, the Interface VPC endpoint and WAF are billed by the hour.
 
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+### 7. Risks and mitigation
 
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| The account has no Bedrock model access, or an SCP blocks ap-southeast-4, where the `au.*` inference profile routes | The AI flow does not run | Submit the Anthropic use-case form, ask the mentor to open the region or change the profile; when AI fails, the reading goes to NEEDS_REVIEW so the landlord can enter it by hand |
+| SES is still in sandbox mode | Email can only be sent to verified addresses | Verify the sender and test recipients, request production access when needed |
+| Organization policy blocks other regions | WAF cannot be attached to CloudFront | Fix the region to ap-southeast-2, attach WAF only to API Gateway |
+| The account's Lambda concurrency limit is 10 | Reserved concurrency cannot be set | Use the default limit until it is raised |
+| EF Core or Npgsql silently upgrades to 9.x | A hard-to-detect runtime error, since it still installs on net8.0 | The `verify-toolchain.sh` script checks it and pins 8.x |
+| Deployment permissions are too broad (CDK's default cfn-exec-role) | Large blast radius if a token leaks | Only the develop and main branches can obtain an OIDC token, CODEOWNERS covers the infrastructure folders, enable branch protection on the repo |
+| Retained resources (evidence bucket, KMS key) | They keep incurring cost after the stack is deleted | Inventory and clean up manually, see section 5.7 |
+| Authorization errors between landlords or tenants | Data exposure | Per-record checks in the API, test scenarios K5 and K6 |
