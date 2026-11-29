@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-# Summary Report: “AWS Student Community Day Vietnam 2026”
+# AWS Student Community Day Vietnam 2026
 
 **Date & Time:** 08:30, November 21, 2026  
 **Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
