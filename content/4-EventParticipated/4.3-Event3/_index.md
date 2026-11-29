@@ -8,42 +8,19 @@ pre: " <b> 4.3. </b> "
 
 # AWS Student Community Day Vietnam 2026
 
-**Date & Time:** 08:30, November 21, 2026  
-**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
-**Role:** Attendee
-
-### Event Objectives
-
-- [TO FILL: goals of the event]
-
-### Speakers
-
-- [TO FILL: **Name** – title/organization]
-
-### Key Highlights
-
-#### [TO FILL: topic/session 1]
-
-- [TO FILL]
-
-#### [TO FILL: topic/session 2]
-
-- [TO FILL]
+- **Event name:** AWS Student Community Day Vietnam 2026
+- **Time:** 08:30, 21/11/2026
+- **Venue:** 26th Floor, Bitexco Financial Tower, 02 Hai Trieu Street, Sai Gon Ward, Ho Chi Minh City
+- **Role:** Attendee
 
 ### Key Takeaways
 
-- [TO FILL: knowledge, skills, new perspectives]
+AWS Student Community Day Vietnam 2026 is a community event for students and people who are new to AWS. Attendees learn about Cloud and AI, talk with speakers and connect with fellow learners. As a student interning in the First Cloud AI Journey program, I gained extra motivation and direction to keep studying Cloud in more depth. Even better, I heard the speakers share how the AWS Student Builder Group was formed and what it has achieved at the universities they attend, as well as their own experiences working with the AWS Student Builder Group at those schools.
 
-### Applying to Work
+### Check-in Photo
 
-- [TO FILL: what can be applied to the RoomLedger project or to studies]
+![Check-in photo at AWS Student Community Day Vietnam 2026](/Internship-Report/images/event3.png)
 
-### Event Experience
+### Lessons Learned
 
-[TO FILL: impressions, activities, gifts, people met]
-
-#### Some event photos
-
-[TO INSERT PHOTOS: copy images to `static/images/4-EventParticipated/event3/` and embed with `![Caption](/Internship-Report/images/4-EventParticipated/event3/photo.jpg)`]
-
-> [TO FILL: one overall sentence about the event]
+The event helped me expand my connections within the AWS learning community and gave me a better view of how students can start and grow in the Cloud field, which I can apply to my studies and future projects. I also learned about the journey of forming and developing the AWS Student Builder Group at four universities: HUFLIT, HCMUTE, PTIT HCM and SGU.
