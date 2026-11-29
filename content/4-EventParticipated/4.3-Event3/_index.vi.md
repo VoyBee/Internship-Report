@@ -6,44 +6,21 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-# Bài thu hoạch “AWS Student Community Day Vietnam 2026”
+# AWS Student Community Day Vietnam 2026
 
-**Thời gian:** 08:30 ngày 21/11/2026  
-**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh  
-**Vai trò:** Người tham dự
+**Tên sự kiện:** AWS Student Community Day Vietnam 2026
+**Thời gian:** 08:30 ngày 21/11/2026
+**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+**Vai trò tham gia:** Người tham dự
 
-### Mục Đích Của Sự Kiện
+### Nội dung chính tiếp thu
 
-- [CẦN ĐIỀN: mục tiêu của sự kiện]
+AWS Student Community Day Vietnam 2026 là sự kiện cộng đồng dành cho sinh viên và những người mới học về AWS, nơi người tham dự học hỏi kiến thức về Cloud và AI, trao đổi với diễn giả và kết nối với các bạn cùng học. Là sinh viên đang thực tập trong chương trình First Cloud AI Journey, em có thêm động lực và định hướng để tiếp tục học sâu hơn về Cloud. Và tuyệt vời hơn là em được nghe các anh chị chia sẻ về hành trình hình thành và các thành tựu của AWS Student Builder Group tại trường đại học mà các anh chị đang theo học hay anh chị có chia sẻ về chính quá trình của họ khi đồng hành cùng AWS Student Builder Group tại trường đó.
 
-### Danh Sách Diễn Giả
+### Hình ảnh check-in
 
-- [CẦN ĐIỀN: **Tên diễn giả** - chức danh/đơn vị]
+![Hình check-in tại AWS Student Community Day Vietnam 2026](/Internship-Report/images/event3.png)
 
-### Nội Dung Nổi Bật
+### Bài học rút ra
 
-#### [CẦN ĐIỀN: chủ đề/phiên 1]
-
-- [CẦN ĐIỀN]
-
-#### [CẦN ĐIỀN: chủ đề/phiên 2]
-
-- [CẦN ĐIỀN]
-
-### Những Gì Học Được
-
-- [CẦN ĐIỀN: kiến thức, kỹ năng, góc nhìn mới]
-
-### Ứng Dụng Vào Công Việc
-
-- [CẦN ĐIỀN: điều có thể áp dụng cho dự án RoomLedger hoặc việc học]
-
-### Trải nghiệm trong event
-
-[CẦN ĐIỀN: cảm nhận, hoạt động, quà tặng, người đã gặp]
-
-#### Một số hình ảnh khi tham gia sự kiện
-
-[CẦN CHÈN ẢNH: chép ảnh vào `static/images/4-EventParticipated/event3/` rồi chèn bằng `![Mô tả ảnh](/Internship-Report/images/4-EventParticipated/event3/ten-anh.jpg)`]
-
-> [CẦN ĐIỀN: một câu nhận xét tổng thể về sự kiện]
+Sự kiện giúp em mở rộng kết nối với cộng đồng học AWS và có thêm góc nhìn về cách sinh viên có thể bắt đầu và phát triển trong lĩnh vực Cloud, những điều em có thể áp dụng cho việc học và các dự án sau này. Và em được nghe về hành trình hình thành và phát triển của AWS Student Builder Group tại 4 trường đại học HUFLIT, HCMUTE, PTIT HCM và SGU. 
