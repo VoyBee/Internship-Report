@@ -19,7 +19,7 @@ A one-day event organized by AWS, held mainly in Hanoi, covering agentic AI, dat
 
 ### Check-in photo
 
-![Check-in photo at AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City](/Internship-Report/images/4-EventParticipated/event1.jpg)
+![Check-in photo at AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City](/Internship-Report/images/event1.png)
 
 ### Lessons learned
 
