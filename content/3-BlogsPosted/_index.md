@@ -1,22 +1,18 @@
 ---
-title: "Blogs Posted"
-date: 2024-01-01
+title: "Các bài blogs đã đăng"
+date: 2026-11-29
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
+Các bài viết dưới đây được mình đăng trên cộng đồng [AWS Study Group](https://www.facebook.com/groups/660548818043427).
 
-This section will list and introduce the blogs you have posted to [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj). For example:
+### [Blog 1 - File của người dùng có nhất thiết phải đi qua API Gateway và Lambda không?](3.1-Blog1/)
+Bài đăng gốc: https://www.facebook.com/groups/660548818043427/?multi_permalinks=2353265595438399
 
-###  [Blog 1 - SESSION POLICIES IN AMAZON EKS POD IDENTITY](3.1-Blog1/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### [Blog 2 - Lambda trong VPC gọi S3: vì sao hóa đơn NAT Gateway lại tăng, dù ứng dụng không hề "ra internet"?](3.2-Blog2/)
+Bài đăng gốc: https://www.facebook.com/groups/660548818043427/?multi_permalinks=2353437465421212
 
-###  [Blog 2 - ...](3.2-Blog2/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
-
-###  [Blog 3 - ...](3.3-Blog3/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### [Blog 3 - Làm thế nào để tối ưu chi phí lưu trữ Amazon S3 bằng S3 Lifecycle?](3.3-Blog3/)
+Bài đăng gốc: https://www.facebook.com/groups/660548818043427/?multi_permalinks=2352327772198848
