@@ -1,19 +1,12 @@
 ---
 title: "Nhật ký công việc"
-date: 2024-01-01
+date: 2026-11-30
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-**Trong trang này** bạn sẽ cần giới thiệu worklog của bạn **như thế nào**? Bạn hoàn thành chương trình trong vòng **bao nhiêu tuần**? Bạn **đã làm gì** trong các tuần đó?
-
-
-Thông thường và cũng là tiêu chuẩn, một worklog được thực hiện trong khoảng 3 tháng (trong suốt thời gian thực tập) với nội dung các tuần như sau:
+Nhật ký công việc ghi lại quá trình thực tập của em trong chương trình AWS First Cloud AI Journey (14/09/2026 – 14/12/2026), chia theo từng tuần.
 
 **Tuần 1:** [Làm quen với AWS và tìm hiểu về AWS tại nhà](1.1-week1/)
 
@@ -21,9 +14,9 @@ Thông thường và cũng là tiêu chuẩn, một worklog được thực hi�
 
 **Tuần 3:** [EC2, VPC và IAM Role](1.3-week3/)
 
-**Tuần 4:** [Lambda, CloudWatch và KMS](1.4-week4/)
+**Tuần 4:** [Lambda và CloudWatch](1.4-week4/)
 
-**Tuần 5:** [S3 và CloudFont](1.5-week5/)
+**Tuần 5:** [S3 và CloudFront](1.5-week5/)
 
 **Tuần 6:** [Gia nhập nhóm và chuẩn bị công cụ](1.6-week6/)
 
