@@ -20,7 +20,7 @@ Khi làm chức năng đăng ảnh cho đồ án, mình chọn cách quen thuộ
 
 Hình minh họa bên dưới mô tả luồng mới: người dùng xin Presigned URL qua API Gateway, upload thẳng vào bucket raw, S3 Event kích hoạt Lambda Resizer, kết quả nằm ở bucket media và được đọc qua CloudFront. Lỗi xử lý được đưa vào SQS DLQ, còn bucket raw có Lifecycle Rule tự xóa file tạm sau 1 ngày.
 
-![Sơ đồ luồng upload ảnh bằng Presigned URL và xử lý bất đồng bộ](/Internship-Report/images/3-BlogsPosted/blog1/presigned-flow.png)
+![Sơ đồ luồng upload ảnh bằng Presigned URL và xử lý bất đồng bộ](/Internship-Report/static/images/presigned.png)
 
 Mình sẽ kiểm chứng bằng một lab nhỏ, không dựa vào kết luận từ lý thuyết:
 
