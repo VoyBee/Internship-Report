@@ -1,37 +1,26 @@
 ---
-title: "Các events đã tham gia"
+title: "Event 3"
 date: 2026-11-29
-weight: 4
+weight: 3
 chapter: false
-pre: " <b> 4. </b> "
+pre: " <b> 4.3. </b> "
 ---
 
-Trong quá trình thực tập, em đã tham gia 3 events, với mỗi event là một trải nghiệm đáng nhớ với những kiến thức mới, hay và bổ ích, cùng với đó là những món quà và những khoảnh khắc rất tuyệt vời.
+# AWS Student Community Day Vietnam 2026
 
-### [Event 1](4.1-Event1/)
-&emsp;**Tên sự kiện:** AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City
+- **Tên sự kiện:** AWS Student Community Day Vietnam 2026
+- **Thời gian:** 08:30 ngày 21/11/2026
+- **Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+- **Vai trò tham gia:** Người tham dự
 
-&emsp;**Thời gian:** 09:00 ngày 29/09/2026
+### Nội dung chính tiếp thu
 
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+AWS Student Community Day Vietnam 2026 là sự kiện cộng đồng dành cho sinh viên và những người mới học về AWS, nơi người tham dự học hỏi kiến thức về Cloud và AI, trao đổi với diễn giả và kết nối với các bạn cùng học. Là sinh viên đang thực tập trong chương trình First Cloud AI Journey, em có thêm động lực và định hướng để tiếp tục học sâu hơn về Cloud. Và tuyệt vời hơn là em được nghe các anh chị chia sẻ về hành trình hình thành và các thành tựu của AWS Student Builder Group tại trường đại học mà các anh chị đang theo học hay anh chị có chia sẻ về chính quá trình của họ khi đồng hành cùng AWS Student Builder Group tại trường đó.
 
-&emsp;**Vai trò trong sự kiện:** Người tham dự
+### Hình ảnh check-in
 
-### [Event 2](4.2-Event2/)
-&emsp;**Tên sự kiện:** AWS First Cloud AI Journey Community Day 2026
+![Hình check-in tại AWS Student Community Day Vietnam 2026](/Internship-Report/images/event3.png)
 
-&emsp;**Thời gian:** 09:00 ngày 31/10/2026
+### Bài học rút ra
 
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
-
-&emsp;**Vai trò trong sự kiện:** Người tham dự
-
-### [Event 3](4.3-Event3/)
-&emsp;**Tên sự kiện:** AWS Student Community Day Vietnam 2026
-
-&emsp;**Thời gian:** 08:30 ngày 21/11/2026
-
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
-
-&emsp;**Vai trò trong sự kiện:** Người tham dự
-
+Sự kiện giúp em mở rộng kết nối với cộng đồng học AWS và có thêm góc nhìn về cách sinh viên có thể bắt đầu và phát triển trong lĩnh vực Cloud, những điều em có thể áp dụng cho việc học và các dự án sau này. Và em được nghe về hành trình hình thành và phát triển của AWS Student Builder Group tại 4 trường đại học HUFLIT, HCMUTE, PTIT HCM và SGU. 
