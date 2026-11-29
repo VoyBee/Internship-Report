@@ -19,7 +19,7 @@ Sự kiện một ngày do AWS tổ chức chính tại Hà Nội với các ch�
 
 ### Hình ảnh check-in
 
-![Hình check-in tại AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City](/Internship-Report/images/4-EventParticipated/event1.jpg)
+![Hình check-in tại AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City](/Internship-Report/images/event1.png)
 
 ### Bài học rút ra
 
