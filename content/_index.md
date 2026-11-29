@@ -1,6 +1,6 @@
 ---
 title: "Internship Report"
-date: 2024-01-01
+date: 2026-11-29
 weight: 1
 chapter: false
 ---
@@ -10,6 +10,8 @@ chapter: false
 ### Student Information:
 &emsp; **Full Name:** Pham Duy Phat
 
+&emsp; **Student ID:** SE204708
+
 &emsp; **Phone Number:** 0812268057
 
 &emsp; **Email:** duyphat.brvt@gmail.com
@@ -18,7 +20,7 @@ chapter: false
 
 &emsp; **Major:** Information Assurance
 
-&emsp; **Class:** IA1903
+&emsp; **Class:** FCAJ FPT Season 4
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
