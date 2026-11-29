@@ -6,44 +6,21 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# Summary Report: “AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City”
+# AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City
 
-**Date & Time:** 09:00, September 29, 2026  
-**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
-**Role:** Attendee
+- **Event name:** AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City
+- **Time:** 09:00, 29/09/2026
+- **Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City
+- **Role:** Attendee
 
-### Event Objectives
+### Key takeaways
 
-- [TO FILL: goals of the event]
+At the Ho Chi Minh City venue of AWS Cloud and AI Day Hanoi, a one-day AWS event held mainly in Hanoi on agentic AI, data analytics, cloud migration and modern application development. The morning opened with the keynote “What does it take to solve problems everyone says are impossible?”, then the HCMC venue followed session DVT205 on building software with agentic AI, the watch-party version of Hanoi session DVT203 presented by AWS. [TO FILL: 2–3 points you remember most from the keynote and DVT205.]
 
-### Speakers
+### Check-in photo
 
-- [TO FILL: **Name** – title/organization]
+![Check-in photo at AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City](/Internship-Report/images/4-EventParticipated/event1.jpg)
 
-### Key Highlights
+### Lessons learned / personal contribution
 
-#### [TO FILL: topic/session 1]
-
-- [TO FILL]
-
-#### [TO FILL: topic/session 2]
-
-- [TO FILL]
-
-### Key Takeaways
-
-- [TO FILL: knowledge, skills, new perspectives]
-
-### Applying to Work
-
-- [TO FILL: what can be applied to the RoomLedger project or to studies]
-
-### Event Experience
-
-[TO FILL: impressions, activities, gifts, people met]
-
-#### Some event photos
-
-[TO INSERT PHOTOS: copy images to `static/images/4-EventParticipated/event1/` and embed with `![Caption](/Internship-Report/images/4-EventParticipated/event1/photo.jpg)`]
-
-> [TO FILL: one overall sentence about the event]
+[Draft, edit to match your own impressions] The agentic AI content relates directly to the AI meter-reading flow in the RoomLedger project (Step Functions calling Amazon Bedrock Claude Haiku to read photos), and helped clarify why prepare, read and persist are separate steps and why the model's output should be validated before it is written to the database.
