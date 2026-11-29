@@ -26,11 +26,11 @@ Biên bản nhận phòng và chỉ số điện nước là hai thứ thường
 
 ### 4. Kiến trúc giải pháp sơ bộ
 
-**[CẦN CHÈN SƠ ĐỒ KIẾN TRÚC]** `![Kiến trúc RoomLedger trên AWS](/Internship-Report/images/5-Workshop/5.3-Architecture/architecture-vi.png)`
+![Kiến trúc RoomLedger trên AWS](/Internship-Report/images/2-Proposal/architecture-vi.png)
 
 CloudFront là cửa vào duy nhất của web: bucket S3 riêng tư chỉ cho CloudFront đọc qua OAC, đường dẫn `/api/*` chuyển sang API Gateway (không cache, giữ nguyên Authorization). API Gateway dùng Cognito authorizer cho cả hai User Pool, chỉ endpoint kiểm tra sức khỏe và xem lời mời cần không token, và được gắn AWS WAF Regional. Lambda `api` chạy trong VPC (hai private subnet, không NAT, không Internet Gateway), đăng nhập RDS PostgreSQL 16 bằng IAM token.
 
-Ảnh được tải trực tiếp lên bucket incoming bằng presigned URL có chứa SHA-256, S3 kiểm checksum khi nhận. Sự kiện nghiệp vụ đi qua bucket outbox và EventBridge: `photo-ingest` đẩy ảnh vào hàng đợi SQS cho `photo-derive` (chuyển HEIC sang JPEG, tạo thumbnail, xóa GPS). Khi biên bản bị khóa, Lambda `evidence-seal` kiểm SHA-256, chép ảnh sang bucket evidence (Object Lock, versioning, KMS) rồi kiểm lại. Ảnh đồng hồ đi qua Step Functions: `meter-prepare`, `read-document` (gọi Bedrock Converse với Claude Haiku 5.5 qua inference profile `au.*`), `meter-persist`. Lambda `notify` gửi email qua SES. CloudTrail ghi data events của bucket evidence, GuardDuty phát hiện bất thường, CloudWatch thu thập log và báo động, AWS Budgets kiểm soát chi phí. Toàn bộ chạy ở ap-southeast-2. Chi tiết xem mục 5.3.
+Ảnh được tải trực tiếp lên bucket incoming bằng presigned URL có chứa SHA-256, S3 kiểm checksum khi nhận. Sự kiện nghiệp vụ đi qua bucket outbox và EventBridge: `photo-ingest` đẩy ảnh vào hàng đợi SQS cho `photo-derive` (chuyển HEIC sang JPEG, tạo thumbnail, xóa GPS). Khi biên bản bị khóa, Lambda `evidence-seal` kiểm SHA-256, chép ảnh sang bucket evidence (Object Lock, versioning, KMS) rồi kiểm lại. Ảnh đồng hồ đi qua Step Functions: `meter-prepare`, `read-document` (gọi Bedrock Converse với Claude Haiku 5.5 qua inference profile `au.*`), `meter-persist`. Lambda `notify` gửi email qua SES. CloudTrail ghi data events của bucket evidence, GuardDuty phát hiện bất thường, CloudWatch thu thập log và báo động, AWS Budgets kiểm soát chi phí. Toàn bộ chạy ở ap-southeast-2. Chi tiết xem mục 5.2.
 
 ### 5. Kế hoạch và timeline thực hiện
 
@@ -46,18 +46,28 @@ Các mốc dưới đây lấy từ tên migration và ghi chú cập nhật tro
 | AI đọc đồng hồ và thông báo | AiStack, Lambda notify; ngày 29/11 đổi model sang Claude Haiku 5.5, siết prompt và luôn đưa kết quả bằng 0 sang bước duyệt | 27/11 – 29/11, chưa chạy thật do chờ quyền model Bedrock và xác minh SES |
 | Minh chứng thanh toán và hiện trạng đầu kỳ | Minh chứng thanh toán hóa đơn, ảnh và chỉ số đầu kỳ của hợp đồng (migration `Md10_InvoicePaymentProof`, `Md11_TenancyOpeningPhotos`) | 28/11 – 29/11 |
 | Triển khai AWS | 8 stack `roomledger-dev-*` đã deploy: network, data, auth, observability (20/11), security, storage (22/11), workflow (23/11), api (26/11); các stack được cập nhật lại ngày 27/11 | 20/11 – 27/11 |
-| Kiểm thử và hoàn thiện | Kịch bản K1–K8, demo, báo cáo | 30/11 – 14/12 |
+| Kiểm thử và hoàn thiện | Kịch bản K1–K8, demo, báo cáo | 30/11 – 14/12 (kế hoạch) |
 
 ### 6. Bảng dự toán ngân sách và chi phí (Cost Estimation)
 
-**[CẦN ĐIỀN]** Giả định sử dụng (số người dùng, số request, số ảnh, số lần gọi AI mỗi tháng), Region ap-southeast-2, đơn vị USD, chưa thuế.
+Dự toán dựa trên cấu hình khai báo trong mã hạ tầng (AWS CDK) của nhóm. Region ap-southeast-2, đơn vị USD, chưa thuế. Stage `dev` dùng RDS một AZ và endpoint một AZ; stage `prod` dùng Multi-AZ nên chi phí cao hơn.
 
-| Hạng mục | Chi phí mỗi tháng (USD) |
-| --- | --- |
-| Workload estimate trên AWS Pricing Calculator | **[CẦN ĐIỀN]** |
-| Hạn mức AWS Budgets đặt trong hạ tầng (mặc định) | 100 |
+| Hạng mục | Cấu hình theo mã nguồn | Cách tính phí |
+| --- | --- | --- |
+| RDS PostgreSQL 16 | db.t4g.micro, 20 GB; một AZ ở dev, Multi-AZ ở prod; sao lưu giữ 1 ngày (dev), 7 ngày (prod) | Theo giờ chạy và dung lượng lưu |
+| Interface VPC endpoint (Cognito) | 1 endpoint; 1 AZ ở dev, 2 AZ ở prod. Không dùng NAT Gateway; S3 dùng Gateway endpoint | Theo giờ mỗi AZ và GB dữ liệu xử lý |
+| AWS WAF Regional | 1 Web ACL, 5 rule, gắn API Gateway | Theo Web ACL, số rule và số request |
+| API Gateway (REST) và Lambda | Lambda .NET 8, bộ nhớ 256 – 1536 MB; hạn mức đồng thời của tài khoản là 10 | Theo số request và thời gian chạy |
+| Step Functions Standard và Bedrock (Claude Haiku 5.5) | Mỗi ảnh tải lên đi qua 3 – 4 chuyển trạng thái; mỗi ảnh đồng hồ gọi Bedrock một lần (ảnh thu về cạnh dài 1568 px) | Theo số chuyển trạng thái và số token |
+| S3 và CloudFront | Bucket incoming, outbox, evidence (Object Lock, KMS), derived; bucket web và CloudFront (PriceClass_100) ở EdgeStack | Theo dung lượng, request và dữ liệu truyền ra |
+| KMS và Secrets Manager | 1 khóa KMS cho bucket evidence; 1 secret mật khẩu master của RDS | Theo khóa và theo secret mỗi tháng |
+| CloudWatch | 14 báo động ở ObservabilityStack và WorkflowStack (thêm 2 của AiStack), 1 dashboard; log giữ 30 ngày (dev), 90 ngày (prod) | 10 báo động đầu miễn phí, phần vượt tính phí; dashboard nằm trong 3 dashboard miễn phí |
+| CloudTrail và GuardDuty | CloudTrail ghi data events của bucket evidence; GuardDuty bật thêm S3 data events | Theo số sự kiện ghi và lượng dữ liệu phân tích |
+| SQS, EventBridge, SNS, Parameter Store (Standard), SES | Hàng đợi ảnh và DLQ, rule từ sự kiện S3, topic báo động, 3 tham số cấu hình AI, email thông báo | Theo mô tả của nhóm: gần như 0 ở quy mô vài chục người dùng |
+| AWS Budgets | Hạn mức mặc định 100 USD mỗi tháng | Hai ngân sách đầu tiên của tài khoản miễn phí |
+| **Tổng chi phí ước tính mỗi tháng (AWS Pricing Calculator)** | Nhập các thông số trên vào AWS Pricing Calculator | **[CẦN ĐIỀN]** |
 
-AWS Budgets cảnh báo khi chi thực tế đạt 20%, 50%, 80% hạn mức và khi dự báo vượt 100%. Theo mô tả trong mã nguồn, số báo động CloudWatch vượt 10 báo động miễn phí nên có phí. Step Functions Standard tính theo số chuyển trạng thái của mọi ảnh tải lên, Bedrock tính theo mỗi ảnh đồng hồ; nhóm ghi nhận hai khoản này là ước lượng, chưa đo thực tế. RDS, Interface VPC endpoint và WAF tính phí theo giờ.
+AWS Budgets cảnh báo khi chi thực tế đạt 20%, 50%, 80% hạn mức và khi dự báo vượt 100%. Chi phí cố định theo giờ lớn nhất là RDS, Interface VPC endpoint và WAF, nên stage dev nên được hủy bằng `cdk destroy` khi không dùng. Step Functions và Bedrock tăng theo số ảnh tải lên; nhóm ghi nhận hai khoản này là ước lượng, chưa đo thực tế. AiStack và EdgeStack chưa được deploy ở stage dev, nên chi phí của Bedrock, SES và CloudFront chưa phát sinh. Chưa tính: truyền dữ liệu ra Internet với lượng lớn, tên miền riêng và gói hỗ trợ trả phí.
 
 ### 7. Rủi ro và phương án giảm thiểu
 
@@ -69,5 +79,5 @@ AWS Budgets cảnh báo khi chi thực tế đạt 20%, 50%, 80% hạn mức và
 | Giới hạn đồng thời của Lambda trong tài khoản là 10 | Không đặt được reserved concurrency | Dùng hạn mức mặc định cho đến khi được nâng |
 | EF Core hoặc Npgsql tự nâng lên 9.x | Lỗi chạy khó phát hiện vì vẫn cài được trên net8.0 | Script `verify-toolchain.sh` kiểm tra, cố định 8.x |
 | Quyền triển khai quá rộng (cfn-exec-role mặc định của CDK) | Phạm vi ảnh hưởng lớn khi lộ token | Chỉ nhánh develop và main lấy được token OIDC, CODEOWNERS cho thư mục hạ tầng, bật branch protection ở repo |
-| Tài nguyên Retain (bucket evidence, khóa KMS) | Tiếp tục tính phí sau khi xóa stack | Kiểm kê và dọn thủ công, xem mục 5.6 |
+| Tài nguyên Retain (bucket evidence, khóa KMS) | Tiếp tục tính phí sau khi xóa stack | Kiểm kê và dọn thủ công, xem mục 5.5 |
 | Lỗi phân quyền giữa các chủ nhà hoặc người thuê | Lộ dữ liệu | Kiểm tra theo từng bản ghi ở API, kịch bản kiểm thử K5 và K6 |
