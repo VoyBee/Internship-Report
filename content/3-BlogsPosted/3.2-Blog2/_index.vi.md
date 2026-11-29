@@ -8,7 +8,7 @@ pre: " <b> 3.2. </b> "
 
 # Lambda trong VPC gọi S3: vì sao hóa đơn NAT Gateway lại tăng, dù ứng dụng không hề "ra internet"?
 
-**Bài đăng gốc (AWS Study Group):** (https://www.facebook.com/groups/660548818043427/?multi_permalinks=2353437465421212)
+**Bài đăng gốc (AWS Study Group):** https://www.facebook.com/groups/660548818043427/?multi_permalinks=2353437465421212
 
 Khi làm đồ án có RDS, mình gắn Lambda vào VPC để kết nối được database trong private subnet. Sau đó hàm Lambda gọi S3 thì bị timeout, và cách sửa nhanh nhất mình tìm được là thêm NAT Gateway. Mọi thứ chạy được cho đến khi mình xem mục chi phí và tự hỏi: ứng dụng của mình chỉ nói chuyện với S3 và DynamoDB, đều là dịch vụ của AWS, vậy tại sao lưu lượng đó phải đi qua NAT và bị tính tiền? Câu hỏi này dẫn mình đến VPC Endpoint, cụ thể là Gateway Endpoint.
 
