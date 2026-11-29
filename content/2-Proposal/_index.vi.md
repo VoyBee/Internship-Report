@@ -1,108 +1,73 @@
 ---
 title: "Bản đề xuất"
-date: 2024-01-01
-weight: 2
+date: 2026-11-28
+weight: 1
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
+# Bản đề xuất
 
-# IoT Weather Platform for Lab Research  
-## Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực  
+### 1. Tổng quan bài toán và giải pháp
 
-### 1. Tóm tắt điều hành  
-IoT Weather Platform được thiết kế dành cho nhóm *ITea Lab* tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10–15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.  
+Biên bản nhận phòng và chỉ số điện nước là hai thứ thường gây tranh chấp giữa chủ nhà trọ và người thuê, vì cả hai đều dựa trên ảnh và con số mà một bên có thể chỉnh sửa về sau. RoomLedger là ứng dụng web quản lý phòng trọ cho ba vai trò (quản trị viên, chủ nhà, người thuê), xây trên các dịch vụ serverless của AWS: CloudFront, API Gateway, Lambda (.NET 8), RDS PostgreSQL, Cognito, S3, Step Functions, Bedrock và SES. Điểm cốt lõi là biên bản nhận phòng có ảnh được khóa bằng S3 Object Lock sau khi hai bên xác nhận, kèm kiểm tra SHA-256 từ lúc tải lên đến lúc niêm phong. Đây là dự án nhóm, có mã nguồn backend (.NET 8), frontend (Angular) và hạ tầng (AWS CDK, C#).
 
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.  
+### 2. Mục tiêu và phạm vi
 
-*Giải pháp*  
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.  
+**Mục tiêu:** lưu ảnh biên bản nhận phòng thành bằng chứng không thể sửa hoặc xóa sau khi hai bên xác nhận, ghi chỉ số điện nước kèm ảnh đồng hồ, phát hành hóa đơn minh bạch, và cung cấp nhật ký kiểm toán cùng giám sát cho người vận hành.
 
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6–12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.  
+**Trong phạm vi (theo các API hiện có):** quản lý nhà trọ và phòng; hợp đồng theo phiên bản, người thuê được mời bằng liên kết và cùng xác nhận điều khoản; biên bản nhận phòng (mở biên bản, tải ảnh, xóa ảnh trước khi khóa, nhập chỉ số điện nước đầu kỳ, xác nhận và khóa); chỉ số điện nước hằng tháng với AI đọc ảnh đồng hồ và chủ nhà xác nhận; hóa đơn (tạo hàng loạt, gửi, khiếu nại, đánh dấu đã thanh toán) và thông tin thanh toán của nhà trọ; kết thúc hợp đồng và chuyển phòng; email thông báo qua SES; CloudTrail, GuardDuty, CloudWatch và AWS Budgets.
 
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
+**Ngoài phạm vi:** luồng trả phòng cũ (biên bản trả phòng, duyệt khoản trừ cọc, quyết toán, xuất PDF) đã được gỡ khỏi mã nguồn. Xuất PDF biên bản nhận phòng được xếp ở mức mở rộng nếu còn thời gian.
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+### 3. Vấn đề cần giải quyết
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+Ảnh nhận phòng dễ bị phản bác là chụp sau, chụp nơi khác hoặc đã chỉnh sửa. Chỉ số điện nước do một bên ghi, bên kia không có căn cứ đối chiếu. Giải pháp lưu ảnh ở dạng chỉ ghi một lần, kiểm tra toàn vẹn bằng SHA-256, ghi vết mọi truy cập và phân quyền theo từng bản ghi.
 
-*Dịch vụ AWS sử dụng*  
-- *AWS IoT Core*: Tiếp nhận dữ liệu MQTT từ 5 trạm, mở rộng lên 15.  
-- *AWS Lambda*: Xử lý dữ liệu và kích hoạt Glue jobs (2 hàm).  
-- *Amazon API Gateway*: Giao tiếp với ứng dụng web.  
-- *Amazon S3*: Lưu trữ dữ liệu thô (data lake) và dữ liệu đã xử lý (2 bucket).  
-- *AWS Glue*: Crawlers lập chỉ mục dữ liệu, ETL jobs chuyển đổi và tải dữ liệu.  
-- *AWS Amplify*: Lưu trữ giao diện web Next.js.  
-- *Amazon Cognito*: Quản lý quyền truy cập cho người dùng phòng lab.  
+### 4. Kiến trúc giải pháp sơ bộ
 
-*Thiết kế thành phần*  
-- *Thiết bị biên*: Raspberry Pi thu thập và lọc dữ liệu cảm biến, gửi tới IoT Core.  
-- *Tiếp nhận dữ liệu*: AWS IoT Core nhận tin nhắn MQTT từ thiết bị biên.  
-- *Lưu trữ dữ liệu*: Dữ liệu thô lưu trong S3 data lake; dữ liệu đã xử lý lưu ở một S3 bucket khác.  
-- *Xử lý dữ liệu*: AWS Glue Crawlers lập chỉ mục dữ liệu; ETL jobs chuyển đổi để phân tích.  
-- *Giao diện web*: AWS Amplify lưu trữ ứng dụng Next.js cho bảng điều khiển và phân tích thời gian thực.  
-- *Quản lý người dùng*: Amazon Cognito giới hạn 5 tài khoản hoạt động.  
+**[CẦN CHÈN SƠ ĐỒ KIẾN TRÚC]** `![Kiến trúc RoomLedger trên AWS](/Internship-Report/images/5-Workshop/5.3-Architecture/architecture-vi.png)`
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết — mỗi phần trải qua 4 giai đoạn:  
-1. *Nghiên cứu và vẽ kiến trúc*: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).  
-2. *Tính toán chi phí và kiểm tra tính khả thi*: Sử dụng AWS Pricing Calculator để ước tính và điều chỉnh (Tháng 1).  
-3. *Điều chỉnh kiến trúc để tối ưu chi phí/giải pháp*: Tinh chỉnh (ví dụ tối ưu Lambda với Next.js) để đảm bảo hiệu quả (Tháng 2).  
-4. *Phát triển, kiểm thử, triển khai*: Lập trình Raspberry Pi, AWS services với CDK/SDK và ứng dụng Next.js, sau đó kiểm thử và đưa vào vận hành (Tháng 2–3).  
+CloudFront là cửa vào duy nhất của web: bucket S3 riêng tư chỉ cho CloudFront đọc qua OAC, đường dẫn `/api/*` chuyển sang API Gateway (không cache, giữ nguyên Authorization). API Gateway dùng Cognito authorizer cho cả hai User Pool, chỉ endpoint kiểm tra sức khỏe và xem lời mời cần không token, và được gắn AWS WAF Regional. Lambda `api` chạy trong VPC (hai private subnet, không NAT, không Internet Gateway), đăng nhập RDS PostgreSQL 16 bằng IAM token.
 
-*Yêu cầu kỹ thuật*  
-- *Trạm thời tiết biên*: Cảm biến (nhiệt độ, độ ẩm, lượng mưa, tốc độ gió), vi điều khiển ESP32, Raspberry Pi làm thiết bị biên. Raspberry Pi chạy Raspbian, sử dụng Docker để lọc dữ liệu và gửi 1 MB/ngày/trạm qua MQTT qua Wi-Fi.  
-- *Nền tảng thời tiết*: Kiến thức thực tế về AWS Amplify (lưu trữ Next.js), Lambda (giảm thiểu do Next.js xử lý), AWS Glue (ETL), S3 (2 bucket), IoT Core (gateway và rules), và Cognito (5 người dùng). Sử dụng AWS CDK/SDK để lập trình (ví dụ IoT Core rules tới S3). Next.js giúp giảm tải Lambda cho ứng dụng web fullstack.  
+Ảnh được tải trực tiếp lên bucket incoming bằng presigned URL có chứa SHA-256, S3 kiểm checksum khi nhận. Sự kiện nghiệp vụ đi qua bucket outbox và EventBridge: `photo-ingest` đẩy ảnh vào hàng đợi SQS cho `photo-derive` (chuyển HEIC sang JPEG, tạo thumbnail, xóa GPS). Khi biên bản bị khóa, Lambda `evidence-seal` kiểm SHA-256, chép ảnh sang bucket evidence (Object Lock, versioning, KMS) rồi kiểm lại. Ảnh đồng hồ đi qua Step Functions: `meter-prepare`, `read-document` (gọi Bedrock Converse với Claude Haiku 5.5 qua inference profile `au.*`), `meter-persist`. Lambda `notify` gửi email qua SES. CloudTrail ghi data events của bucket evidence, GuardDuty phát hiện bất thường, CloudWatch thu thập log và báo động, AWS Budgets kiểm soát chi phí. Toàn bộ chạy ở ap-southeast-2. Chi tiết xem mục 5.3.
 
-### 5. Lộ trình & Mốc triển khai  
-- *Trước thực tập (Tháng 0)*: 1 tháng lên kế hoạch và đánh giá trạm cũ.  
-- *Thực tập (Tháng 1–3)*:  
-    - Tháng 1: Học AWS và nâng cấp phần cứng.  
-    - Tháng 2: Thiết kế và điều chỉnh kiến trúc.  
-    - Tháng 3: Triển khai, kiểm thử, đưa vào sử dụng.  
-- *Sau triển khai*: Nghiên cứu thêm trong vòng 1 năm.  
+### 5. Kế hoạch và timeline thực hiện
 
-### 6. Ước tính ngân sách  
-Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
-Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).  
+Các mốc dưới đây lấy từ tên migration và ghi chú cập nhật trong mã nguồn.
 
-*Chi phí hạ tầng*  
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).  
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).  
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).  
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).  
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).  
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).  
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).  
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).  
+| Giai đoạn | Đầu ra | Mốc |
+| --- | --- | --- |
+| Lược đồ dữ liệu | Migration khởi tạo | 06/11 |
+| Biên bản nhận phòng | Mở biên bản, tải ảnh, xóa ảnh trước khi khóa, xác nhận và khóa | 08/11 – 11/11 |
+| Chỉ số điện nước đầu kỳ | Hai bên nhập chỉ số khi nhận phòng | 10/11 |
+| Giám sát | ObservabilityStack: dashboard và báo động | 17/11 |
+| Kết thúc hợp đồng, thanh toán nhà trọ | Hợp đồng ACTIVE, MOVING_OUT, SETTLED; thông tin thanh toán của nhà trọ | 26/11 |
+| AI đọc đồng hồ và thông báo | AiStack, Lambda notify; ngày 29/11 đổi model sang Claude Haiku 5.5, siết prompt và luôn đưa kết quả bằng 0 sang bước duyệt | 27/11 – 29/11, chưa chạy thật do chờ quyền model Bedrock và xác minh SES |
+| Minh chứng thanh toán và hiện trạng đầu kỳ | Minh chứng thanh toán hóa đơn, ảnh và chỉ số đầu kỳ của hợp đồng (migration `Md10_InvoicePaymentProof`, `Md11_TenancyOpeningPhotos`) | 28/11 – 29/11 |
+| Triển khai AWS | 8 stack `roomledger-dev-*` đã deploy: network, data, auth, observability (20/11), security, storage (22/11), workflow (23/11), api (26/11); các stack được cập nhật lại ngày 27/11 | 20/11 – 27/11 |
+| Kiểm thử và hoàn thiện | Kịch bản K1–K8, demo, báo cáo | 30/11 – 14/12 |
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng  
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).  
+### 6. Bảng dự toán ngân sách và chi phí (Cost Estimation)
 
-### 7. Đánh giá rủi ro  
-*Ma trận rủi ro*  
-- Mất mạng: Ảnh hưởng trung bình, xác suất trung bình.  
-- Hỏng cảm biến: Ảnh hưởng cao, xác suất thấp.  
-- Vượt ngân sách: Ảnh hưởng trung bình, xác suất thấp.  
+**[CẦN ĐIỀN]** Giả định sử dụng (số người dùng, số request, số ảnh, số lần gọi AI mỗi tháng), Region ap-southeast-2, đơn vị USD, chưa thuế.
 
-*Chiến lược giảm thiểu*  
-- Mạng: Lưu trữ cục bộ trên Raspberry Pi với Docker.  
-- Cảm biến: Kiểm tra định kỳ, dự phòng linh kiện.  
-- Chi phí: Cảnh báo ngân sách AWS, tối ưu dịch vụ.  
+| Hạng mục | Chi phí mỗi tháng (USD) |
+| --- | --- |
+| Workload estimate trên AWS Pricing Calculator | **[CẦN ĐIỀN]** |
+| Hạn mức AWS Budgets đặt trong hạ tầng (mặc định) | 100 |
 
-*Kế hoạch dự phòng*  
-- Quay lại thu thập thủ công nếu AWS gặp sự cố.  
-- Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.  
+AWS Budgets cảnh báo khi chi thực tế đạt 20%, 50%, 80% hạn mức và khi dự báo vượt 100%. Theo mô tả trong mã nguồn, số báo động CloudWatch vượt 10 báo động miễn phí nên có phí. Step Functions Standard tính theo số chuyển trạng thái của mọi ảnh tải lên, Bedrock tính theo mỗi ảnh đồng hồ; nhóm ghi nhận hai khoản này là ước lượng, chưa đo thực tế. RDS, Interface VPC endpoint và WAF tính phí theo giờ.
 
-### 8. Kết quả kỳ vọng  
-*Cải tiến kỹ thuật*: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.  
-*Giá trị dài hạn*: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.
+### 7. Rủi ro và phương án giảm thiểu
+
+| Rủi ro | Ảnh hưởng | Phương án giảm thiểu |
+| --- | --- | --- |
+| Tài khoản chưa được dùng model Bedrock, hoặc SCP chặn ap-southeast-4 mà inference profile `au.*` định tuyến tới | Luồng AI không chạy | Gửi form use-case Anthropic, nhờ mentor mở region hoặc đổi profile; khi AI lỗi, chỉ số chuyển sang NEEDS_REVIEW để chủ nhà nhập tay |
+| SES còn ở chế độ sandbox | Chỉ gửi được tới địa chỉ đã xác minh | Xác minh người gửi và người nhận thử, xin rời sandbox khi cần |
+| Chính sách tổ chức chặn các region khác | Không đặt được WAF cho CloudFront | Cố định ap-southeast-2, WAF chỉ gắn API Gateway |
+| Giới hạn đồng thời của Lambda trong tài khoản là 10 | Không đặt được reserved concurrency | Dùng hạn mức mặc định cho đến khi được nâng |
+| EF Core hoặc Npgsql tự nâng lên 9.x | Lỗi chạy khó phát hiện vì vẫn cài được trên net8.0 | Script `verify-toolchain.sh` kiểm tra, cố định 8.x |
+| Quyền triển khai quá rộng (cfn-exec-role mặc định của CDK) | Phạm vi ảnh hưởng lớn khi lộ token | Chỉ nhánh develop và main lấy được token OIDC, CODEOWNERS cho thư mục hạ tầng, bật branch protection ở repo |
+| Tài nguyên Retain (bucket evidence, khóa KMS) | Tiếp tục tính phí sau khi xóa stack | Kiểm kê và dọn thủ công, xem mục 5.6 |
+| Lỗi phân quyền giữa các chủ nhà hoặc người thuê | Lộ dữ liệu | Kiểm tra theo từng bản ghi ở API, kịch bản kiểm thử K5 và K6 |
