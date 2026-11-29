@@ -10,6 +10,8 @@ chapter: false
 ### Thông tin sinh viên:
 &emsp; **Họ và tên:** Phạm Duy Phát
 
+&emsp; **MSSV:** SE204708
+
 &emsp; **Số điện thoại:** 0812268057
 
 &emsp; **Email:** duyphat.brvt@gmail.com
@@ -18,13 +20,13 @@ chapter: false
 
 &emsp; **Ngành:** An toàn thông tin
 
-&emsp; **Lớp:** IA1903
+&emsp; **Lớp:** FCAJ FPT Season 4
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày 07/09/2026 đến ngày 14/12/2026
+&emsp; **Thời gian thực tập:** Từ ngày 14/09/2026 đến ngày 14/12/2026
 
 <p align="center">
   <img src="/Internship-Report/images/IMG_6933.png" alt="Ảnh đại diện" width="220">
