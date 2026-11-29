@@ -26,7 +26,7 @@ A move-in photo is easy to dispute: it may have been taken later, taken elsewher
 
 ### 4. Preliminary solution architecture
 
-**[ARCHITECTURE DIAGRAM TO BE INSERTED]** `![RoomLedger architecture on AWS](/Internship-Report/images/5-Workshop/5.2-Architecture/architecture-en.png)`
+[![RoomLedger architecture on AWS](/Internship-Report/images/2-Proposal/architecture-en.png)](/Internship-Report/images/2-Proposal/architecture-en.png)
 
 CloudFront is the single entry point for the web app: a private S3 bucket readable only by CloudFront through OAC, and the `/api/*` path forwarded to API Gateway (not cached, Authorization header preserved). API Gateway uses a Cognito authorizer for both User Pools; only the health-check endpoint and the invitation preview need no token. AWS WAF Regional is attached to it. The `api` Lambda runs inside a VPC (two private subnets, no NAT, no Internet Gateway) and signs in to RDS PostgreSQL 16 with an IAM token.
 
@@ -39,25 +39,23 @@ The milestones below are taken from migration names and update notes in the sour
 | Phase | Output | Date |
 | --- | --- | --- |
 | Data schema | Initial migration | 06 Nov |
-| Move-in inspection | Open a report, upload photos, remove photos before locking, confirm and lock | 08 – 11 Nov |
-| Opening meter readings | Both parties enter readings at move-in | 10 Nov |
+| Move-in inspection | Open a report, upload photos, remove photos before locking, enter opening meter readings, confirm and lock | 08 – 11 Nov |
 | Monitoring | ObservabilityStack: dashboard and alarms | 17 Nov |
-| Ending a tenancy, landlord payment info | Contract states ACTIVE, MOVING_OUT, SETTLED; landlord payment information | 26 Nov |
-| AI meter reading and notifications | AiStack, notify Lambda; on 29 Nov the model changed to Claude Haiku 5.5, the prompts were tightened and an AI reading of zero is always sent for review | 27 – 29 Nov, not yet run for real, waiting for Bedrock model access and SES verification |
-| Payment proof and opening condition | Invoice payment proof, opening photos and readings of a tenancy (migrations `Md10_InvoicePaymentProof`, `Md11_TenancyOpeningPhotos`) | 28 – 29 Nov |
 | AWS deployment | 8 `roomledger-dev-*` stacks deployed: network, data, auth, observability (20 Nov), security, storage (22 Nov), workflow (23 Nov), api (26 Nov); stacks were updated again on 27 Nov | 20 – 27 Nov |
-| Testing and finishing | Scenarios K1–K8, demo, report | 30 Nov – 14 Dec |
+| Contracts, payment and opening condition | Contract states ACTIVE, MOVING_OUT, SETTLED; landlord payment information; invoice payment proof, opening photos and readings of a tenancy (migrations `Md10_InvoicePaymentProof`, `Md11_TenancyOpeningPhotos`) | 26 – 29 Nov |
+| AI meter reading and notifications | AiStack, notify Lambda; on 29 Nov the model changed to Claude Haiku 5.5, the prompts were tightened and an AI reading of zero is always sent for review | 27 – 29 Nov, not yet run for real, waiting for Bedrock model access and SES verification |
+| Testing and finishing | Scenarios K1–K8, demo, report | 30 Nov – 14 Dec (planned) |
 
-### 6. Budget and cost estimation
+### 6. Budget and Cost Estimation
 
-**[TO BE FILLED]** Usage assumptions (number of users, requests, photos and AI calls per month), Region ap-southeast-2, unit USD, before tax.
+The estimate is for Region ap-southeast-2, in USD, before tax, for the `dev` stage at a scale of a few dozen users. The configuration comes from the team's infrastructure code: RDS PostgreSQL db.t4g.micro 20 GB in a single AZ, one Interface VPC endpoint (Cognito) in a single AZ, no NAT Gateway, AWS WAF Regional with 1 Web ACL and 5 rules, 14 CloudWatch alarms and 1 dashboard, 1 KMS key, 1 secret, .NET 8 Lambdas, API Gateway, Step Functions Standard, Bedrock (Claude Haiku 5.5), S3, CloudFront, CloudTrail and GuardDuty. **[TO BE FILLED]** Usage assumptions (requests, photos and AI calls per month).
 
 | Item | Monthly cost (USD) |
 | --- | --- |
 | Workload estimate on AWS Pricing Calculator | **[TO BE FILLED]** |
 | AWS Budgets limit set in the infrastructure (default) | 100 |
 
-AWS Budgets alerts when actual spend reaches 20%, 50% and 80% of the limit and when the forecast exceeds 100%. According to the description in the source code, the number of CloudWatch alarms exceeds the 10 free alarms, so they are billed. Step Functions Standard is charged per state transition of every uploaded photo, and Bedrock per meter photo; the team treats both as estimates, not yet measured. RDS, the Interface VPC endpoint and WAF are billed by the hour.
+AWS Budgets alerts when actual spend reaches 20%, 50% and 80% of the limit and when the forecast exceeds 100%. The largest fixed hourly costs are RDS, the Interface VPC endpoint and WAF. The number of CloudWatch alarms exceeds the 10 free alarms, so they are billed. Step Functions Standard is charged per state transition of every uploaded photo, and Bedrock per meter photo; the team treats both as estimates, not yet measured. The prod stage uses Multi-AZ RDS and a two-AZ endpoint, so it costs more. Not included: large outbound data transfer, a custom domain and a paid support plan.
 
 ### 7. Risks and mitigation
 
@@ -65,9 +63,8 @@ AWS Budgets alerts when actual spend reaches 20%, 50% and 80% of the limit and w
 | --- | --- | --- |
 | The account has no Bedrock model access, or an SCP blocks ap-southeast-4, where the `au.*` inference profile routes | The AI flow does not run | Submit the Anthropic use-case form, ask the mentor to open the region or change the profile; when AI fails, the reading goes to NEEDS_REVIEW so the landlord can enter it by hand |
 | SES is still in sandbox mode | Email can only be sent to verified addresses | Verify the sender and test recipients, request production access when needed |
-| Organization policy blocks other regions | WAF cannot be attached to CloudFront | Fix the region to ap-southeast-2, attach WAF only to API Gateway |
-| The account's Lambda concurrency limit is 10 | Reserved concurrency cannot be set | Use the default limit until it is raised |
+| Account and organization limits: policy blocks other regions, Lambda concurrency limit is 10 | WAF cannot be attached to CloudFront and reserved concurrency cannot be set | Fix the region to ap-southeast-2, attach WAF only to API Gateway; use the default concurrency limit until it is raised |
 | EF Core or Npgsql silently upgrades to 9.x | A hard-to-detect runtime error, since it still installs on net8.0 | The `verify-toolchain.sh` script checks it and pins 8.x |
 | Deployment permissions are too broad (CDK's default cfn-exec-role) | Large blast radius if a token leaks | Only the develop and main branches can obtain an OIDC token, CODEOWNERS covers the infrastructure folders, enable branch protection on the repo |
-| Retained resources (evidence bucket, KMS key) | They keep incurring cost after the stack is deleted | Inventory and clean up manually, see section 5.7 |
+| Retained resources (evidence bucket, KMS key) | They keep incurring cost after the stack is deleted | Inventory and clean up manually, see section 5.5 |
 | Authorization errors between landlords or tenants | Data exposure | Per-record checks in the API, test scenarios K5 and K6 |
