@@ -26,7 +26,7 @@ Biên bản nhận phòng và chỉ số điện nước là hai thứ thường
 
 ### 4. Kiến trúc giải pháp sơ bộ
 
-![Kiến trúc RoomLedger trên AWS](/Internship-Report/images/2-Proposal/architecture-vi.png)
+[![Kiến trúc RoomLedger trên AWS](/Internship-Report/images/2-Proposal/architecture-vi.png)](/Internship-Report/images/2-Proposal/architecture-vi.png)
 
 CloudFront là cửa vào duy nhất của web: bucket S3 riêng tư chỉ cho CloudFront đọc qua OAC, đường dẫn `/api/*` chuyển sang API Gateway (không cache, giữ nguyên Authorization). API Gateway dùng Cognito authorizer cho cả hai User Pool, chỉ endpoint kiểm tra sức khỏe và xem lời mời cần không token, và được gắn AWS WAF Regional. Lambda `api` chạy trong VPC (hai private subnet, không NAT, không Internet Gateway), đăng nhập RDS PostgreSQL 16 bằng IAM token.
 
@@ -39,35 +39,23 @@ Các mốc dưới đây lấy từ tên migration và ghi chú cập nhật tro
 | Giai đoạn | Đầu ra | Mốc |
 | --- | --- | --- |
 | Lược đồ dữ liệu | Migration khởi tạo | 06/11 |
-| Biên bản nhận phòng | Mở biên bản, tải ảnh, xóa ảnh trước khi khóa, xác nhận và khóa | 08/11 – 11/11 |
-| Chỉ số điện nước đầu kỳ | Hai bên nhập chỉ số khi nhận phòng | 10/11 |
+| Biên bản nhận phòng | Mở biên bản, tải ảnh, xóa ảnh trước khi khóa, nhập chỉ số điện nước đầu kỳ, xác nhận và khóa | 08/11 – 11/11 |
 | Giám sát | ObservabilityStack: dashboard và báo động | 17/11 |
-| Kết thúc hợp đồng, thanh toán nhà trọ | Hợp đồng ACTIVE, MOVING_OUT, SETTLED; thông tin thanh toán của nhà trọ | 26/11 |
-| AI đọc đồng hồ và thông báo | AiStack, Lambda notify; ngày 29/11 đổi model sang Claude Haiku 5.5, siết prompt và luôn đưa kết quả bằng 0 sang bước duyệt | 27/11 – 29/11, chưa chạy thật do chờ quyền model Bedrock và xác minh SES |
-| Minh chứng thanh toán và hiện trạng đầu kỳ | Minh chứng thanh toán hóa đơn, ảnh và chỉ số đầu kỳ của hợp đồng (migration `Md10_InvoicePaymentProof`, `Md11_TenancyOpeningPhotos`) | 28/11 – 29/11 |
 | Triển khai AWS | 8 stack `roomledger-dev-*` đã deploy: network, data, auth, observability (20/11), security, storage (22/11), workflow (23/11), api (26/11); các stack được cập nhật lại ngày 27/11 | 20/11 – 27/11 |
+| Hợp đồng, thanh toán và hiện trạng đầu kỳ | Hợp đồng ACTIVE, MOVING_OUT, SETTLED; thông tin thanh toán của nhà trọ; minh chứng thanh toán hóa đơn, ảnh và chỉ số đầu kỳ của hợp đồng (migration `Md10_InvoicePaymentProof`, `Md11_TenancyOpeningPhotos`) | 26/11 – 29/11 |
+| AI đọc đồng hồ và thông báo | AiStack, Lambda notify; ngày 29/11 đổi model sang Claude Haiku 5.5, siết prompt và luôn đưa kết quả bằng 0 sang bước duyệt | 27/11 – 29/11, chưa chạy thật do chờ quyền model Bedrock và xác minh SES |
 | Kiểm thử và hoàn thiện | Kịch bản K1–K8, demo, báo cáo | 30/11 – 14/12 (kế hoạch) |
 
 ### 6. Bảng dự toán ngân sách và chi phí (Cost Estimation)
 
-Dự toán dựa trên cấu hình khai báo trong mã hạ tầng (AWS CDK) của nhóm. Region ap-southeast-2, đơn vị USD, chưa thuế. Stage `dev` dùng RDS một AZ và endpoint một AZ; stage `prod` dùng Multi-AZ nên chi phí cao hơn.
+Dự toán tính ở Region ap-southeast-2, đơn vị USD, chưa thuế, cho stage `dev` ở quy mô vài chục người dùng. Cấu hình lấy từ mã hạ tầng của nhóm: RDS PostgreSQL db.t4g.micro 20 GB một AZ, một Interface VPC endpoint (Cognito) một AZ, không dùng NAT Gateway, AWS WAF Regional với 1 Web ACL và 5 rule, 14 báo động và 1 dashboard CloudWatch, 1 khóa KMS, 1 secret, các Lambda .NET 8, API Gateway, Step Functions Standard, Bedrock (Claude Haiku 5.5), S3, CloudFront, CloudTrail và GuardDuty. **[CẦN ĐIỀN]** Giả định lượng dùng (số request, số ảnh, số lần gọi AI mỗi tháng).
 
-| Hạng mục | Cấu hình theo mã nguồn | Cách tính phí |
-| --- | --- | --- |
-| RDS PostgreSQL 16 | db.t4g.micro, 20 GB; một AZ ở dev, Multi-AZ ở prod; sao lưu giữ 1 ngày (dev), 7 ngày (prod) | Theo giờ chạy và dung lượng lưu |
-| Interface VPC endpoint (Cognito) | 1 endpoint; 1 AZ ở dev, 2 AZ ở prod. Không dùng NAT Gateway; S3 dùng Gateway endpoint | Theo giờ mỗi AZ và GB dữ liệu xử lý |
-| AWS WAF Regional | 1 Web ACL, 5 rule, gắn API Gateway | Theo Web ACL, số rule và số request |
-| API Gateway (REST) và Lambda | Lambda .NET 8, bộ nhớ 256 – 1536 MB; hạn mức đồng thời của tài khoản là 10 | Theo số request và thời gian chạy |
-| Step Functions Standard và Bedrock (Claude Haiku 5.5) | Mỗi ảnh tải lên đi qua 3 – 4 chuyển trạng thái; mỗi ảnh đồng hồ gọi Bedrock một lần (ảnh thu về cạnh dài 1568 px) | Theo số chuyển trạng thái và số token |
-| S3 và CloudFront | Bucket incoming, outbox, evidence (Object Lock, KMS), derived; bucket web và CloudFront (PriceClass_100) ở EdgeStack | Theo dung lượng, request và dữ liệu truyền ra |
-| KMS và Secrets Manager | 1 khóa KMS cho bucket evidence; 1 secret mật khẩu master của RDS | Theo khóa và theo secret mỗi tháng |
-| CloudWatch | 14 báo động ở ObservabilityStack và WorkflowStack (thêm 2 của AiStack), 1 dashboard; log giữ 30 ngày (dev), 90 ngày (prod) | 10 báo động đầu miễn phí, phần vượt tính phí; dashboard nằm trong 3 dashboard miễn phí |
-| CloudTrail và GuardDuty | CloudTrail ghi data events của bucket evidence; GuardDuty bật thêm S3 data events | Theo số sự kiện ghi và lượng dữ liệu phân tích |
-| SQS, EventBridge, SNS, Parameter Store (Standard), SES | Hàng đợi ảnh và DLQ, rule từ sự kiện S3, topic báo động, 3 tham số cấu hình AI, email thông báo | Theo mô tả của nhóm: gần như 0 ở quy mô vài chục người dùng |
-| AWS Budgets | Hạn mức mặc định 100 USD mỗi tháng | Hai ngân sách đầu tiên của tài khoản miễn phí |
-| **Tổng chi phí ước tính mỗi tháng (AWS Pricing Calculator)** | Nhập các thông số trên vào AWS Pricing Calculator | **[CẦN ĐIỀN]** |
+| Hạng mục | Chi phí mỗi tháng (USD) |
+| --- | --- |
+| Workload estimate trên AWS Pricing Calculator | **[CẦN ĐIỀN]** |
+| Hạn mức AWS Budgets đặt trong hạ tầng (mặc định) | 100 |
 
-AWS Budgets cảnh báo khi chi thực tế đạt 20%, 50%, 80% hạn mức và khi dự báo vượt 100%. Chi phí cố định theo giờ lớn nhất là RDS, Interface VPC endpoint và WAF, nên stage dev nên được hủy bằng `cdk destroy` khi không dùng. Step Functions và Bedrock tăng theo số ảnh tải lên; nhóm ghi nhận hai khoản này là ước lượng, chưa đo thực tế. AiStack và EdgeStack chưa được deploy ở stage dev, nên chi phí của Bedrock, SES và CloudFront chưa phát sinh. Chưa tính: truyền dữ liệu ra Internet với lượng lớn, tên miền riêng và gói hỗ trợ trả phí.
+AWS Budgets cảnh báo khi chi thực tế đạt 20%, 50%, 80% hạn mức và khi dự báo vượt 100%. Chi phí cố định theo giờ lớn nhất là RDS, Interface VPC endpoint và WAF. Số báo động CloudWatch vượt 10 báo động miễn phí nên có phí. Step Functions Standard tính theo số chuyển trạng thái của mọi ảnh tải lên, Bedrock tính theo mỗi ảnh đồng hồ; nhóm ghi nhận hai khoản này là ước lượng, chưa đo thực tế. Stage prod dùng RDS Multi-AZ và endpoint hai AZ nên đắt hơn. Chưa tính: truyền dữ liệu ra Internet với lượng lớn, tên miền riêng và gói hỗ trợ trả phí.
 
 ### 7. Rủi ro và phương án giảm thiểu
 
@@ -75,8 +63,7 @@ AWS Budgets cảnh báo khi chi thực tế đạt 20%, 50%, 80% hạn mức và
 | --- | --- | --- |
 | Tài khoản chưa được dùng model Bedrock, hoặc SCP chặn ap-southeast-4 mà inference profile `au.*` định tuyến tới | Luồng AI không chạy | Gửi form use-case Anthropic, nhờ mentor mở region hoặc đổi profile; khi AI lỗi, chỉ số chuyển sang NEEDS_REVIEW để chủ nhà nhập tay |
 | SES còn ở chế độ sandbox | Chỉ gửi được tới địa chỉ đã xác minh | Xác minh người gửi và người nhận thử, xin rời sandbox khi cần |
-| Chính sách tổ chức chặn các region khác | Không đặt được WAF cho CloudFront | Cố định ap-southeast-2, WAF chỉ gắn API Gateway |
-| Giới hạn đồng thời của Lambda trong tài khoản là 10 | Không đặt được reserved concurrency | Dùng hạn mức mặc định cho đến khi được nâng |
+| Giới hạn của tài khoản và tổ chức: chính sách chặn các region khác, giới hạn đồng thời của Lambda là 10 | Không đặt được WAF cho CloudFront và reserved concurrency | Cố định ap-southeast-2, WAF chỉ gắn API Gateway; dùng hạn mức đồng thời mặc định cho đến khi được nâng |
 | EF Core hoặc Npgsql tự nâng lên 9.x | Lỗi chạy khó phát hiện vì vẫn cài được trên net8.0 | Script `verify-toolchain.sh` kiểm tra, cố định 8.x |
 | Quyền triển khai quá rộng (cfn-exec-role mặc định của CDK) | Phạm vi ảnh hưởng lớn khi lộ token | Chỉ nhánh develop và main lấy được token OIDC, CODEOWNERS cho thư mục hạ tầng, bật branch protection ở repo |
 | Tài nguyên Retain (bucket evidence, khóa KMS) | Tiếp tục tính phí sau khi xóa stack | Kiểm kê và dọn thủ công, xem mục 5.5 |
