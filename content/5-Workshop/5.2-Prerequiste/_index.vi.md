@@ -1,242 +1,68 @@
 ---
-title : "Các bước chuẩn bị"
-date : 2024-01-01 
-weight : 2
-chapter : false
-pre : " <b> 5.2. </b> "
+title: "Kiến trúc và luồng dữ liệu"
+date: 2026-11-29
+weight: 2
+chapter: false
+pre: " <b> 5.2. </b> "
 ---
 
-#### IAM permissions
-Gắn IAM permission policy sau vào tài khoản aws user của bạn để triển khai và dọn dẹp tài nguyên trong workshop này.
-```
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "VisualEditor0",
-            "Effect": "Allow",
-            "Action": [
-                "cloudformation:*",
-                "cloudwatch:*",
-                "ec2:AcceptTransitGatewayPeeringAttachment",
-                "ec2:AcceptTransitGatewayVpcAttachment",
-                "ec2:AllocateAddress",
-                "ec2:AssociateAddress",
-                "ec2:AssociateIamInstanceProfile",
-                "ec2:AssociateRouteTable",
-                "ec2:AssociateSubnetCidrBlock",
-                "ec2:AssociateTransitGatewayRouteTable",
-                "ec2:AssociateVpcCidrBlock",
-                "ec2:AttachInternetGateway",
-                "ec2:AttachNetworkInterface",
-                "ec2:AttachVolume",
-                "ec2:AttachVpnGateway",
-                "ec2:AuthorizeSecurityGroupEgress",
-                "ec2:AuthorizeSecurityGroupIngress",
-                "ec2:CreateClientVpnEndpoint",
-                "ec2:CreateClientVpnRoute",
-                "ec2:CreateCustomerGateway",
-                "ec2:CreateDhcpOptions",
-                "ec2:CreateFlowLogs",
-                "ec2:CreateInternetGateway",
-                "ec2:CreateLaunchTemplate",
-                "ec2:CreateNetworkAcl",
-                "ec2:CreateNetworkInterface",
-                "ec2:CreateNetworkInterfacePermission",
-                "ec2:CreateRoute",
-                "ec2:CreateRouteTable",
-                "ec2:CreateSecurityGroup",
-                "ec2:CreateSubnet",
-                "ec2:CreateSubnetCidrReservation",
-                "ec2:CreateTags",
-                "ec2:CreateTransitGateway",
-                "ec2:CreateTransitGatewayPeeringAttachment",
-                "ec2:CreateTransitGatewayPrefixListReference",
-                "ec2:CreateTransitGatewayRoute",
-                "ec2:CreateTransitGatewayRouteTable",
-                "ec2:CreateTransitGatewayVpcAttachment",
-                "ec2:CreateVpc",
-                "ec2:CreateVpcEndpoint",
-                "ec2:CreateVpcEndpointConnectionNotification",
-                "ec2:CreateVpcEndpointServiceConfiguration",
-                "ec2:CreateVpnConnection",
-                "ec2:CreateVpnConnectionRoute",
-                "ec2:CreateVpnGateway",
-                "ec2:DeleteCustomerGateway",
-                "ec2:DeleteFlowLogs",
-                "ec2:DeleteInternetGateway",
-                "ec2:DeleteNetworkInterface",
-                "ec2:DeleteNetworkInterfacePermission",
-                "ec2:DeleteRoute",
-                "ec2:DeleteRouteTable",
-                "ec2:DeleteSecurityGroup",
-                "ec2:DeleteSubnet",
-                "ec2:DeleteSubnetCidrReservation",
-                "ec2:DeleteTags",
-                "ec2:DeleteTransitGateway",
-                "ec2:DeleteTransitGatewayPeeringAttachment",
-                "ec2:DeleteTransitGatewayPrefixListReference",
-                "ec2:DeleteTransitGatewayRoute",
-                "ec2:DeleteTransitGatewayRouteTable",
-                "ec2:DeleteTransitGatewayVpcAttachment",
-                "ec2:DeleteVpc",
-                "ec2:DeleteVpcEndpoints",
-                "ec2:DeleteVpcEndpointServiceConfigurations",
-                "ec2:DeleteVpnConnection",
-                "ec2:DeleteVpnConnectionRoute",
-                "ec2:Describe*",
-                "ec2:DetachInternetGateway",
-                "ec2:DisassociateAddress",
-                "ec2:DisassociateRouteTable",
-                "ec2:GetLaunchTemplateData",
-                "ec2:GetTransitGatewayAttachmentPropagations",
-                "ec2:ModifyInstanceAttribute",
-                "ec2:ModifySecurityGroupRules",
-                "ec2:ModifyTransitGatewayVpcAttachment",
-                "ec2:ModifyVpcAttribute",
-                "ec2:ModifyVpcEndpoint",
-                "ec2:ReleaseAddress",
-                "ec2:ReplaceRoute",
-                "ec2:RevokeSecurityGroupEgress",
-                "ec2:RevokeSecurityGroupIngress",
-                "ec2:RunInstances",
-                "ec2:StartInstances",
-                "ec2:StopInstances",
-                "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
-                "ec2:UpdateSecurityGroupRuleDescriptionsIngress",
-                "iam:AddRoleToInstanceProfile",
-                "iam:AttachRolePolicy",
-                "iam:CreateInstanceProfile",
-                "iam:CreatePolicy",
-                "iam:CreateRole",
-                "iam:DeleteInstanceProfile",
-                "iam:DeletePolicy",
-                "iam:DeleteRole",
-                "iam:DeleteRolePolicy",
-                "iam:DetachRolePolicy",
-                "iam:GetInstanceProfile",
-                "iam:GetPolicy",
-                "iam:GetRole",
-                "iam:GetRolePolicy",
-                "iam:ListPolicyVersions",
-                "iam:ListRoles",
-                "iam:PassRole",
-                "iam:PutRolePolicy",
-                "iam:RemoveRoleFromInstanceProfile",
-                "lambda:CreateFunction",
-                "lambda:DeleteFunction",
-                "lambda:DeleteLayerVersion",
-                "lambda:GetFunction",
-                "lambda:GetLayerVersion",
-                "lambda:InvokeFunction",
-                "lambda:PublishLayerVersion",
-                "logs:CreateLogGroup",
-                "logs:DeleteLogGroup",
-                "logs:DescribeLogGroups",
-                "logs:PutRetentionPolicy",
-                "route53:ChangeTagsForResource",
-                "route53:CreateHealthCheck",
-                "route53:CreateHostedZone",
-                "route53:CreateTrafficPolicy",
-                "route53:DeleteHostedZone",
-                "route53:DisassociateVPCFromHostedZone",
-                "route53:GetHostedZone",
-                "route53:ListHostedZones",
-                "route53domains:ListDomains",
-                "route53domains:ListOperations",
-                "route53domains:ListTagsForDomain",
-                "route53resolver:AssociateResolverEndpointIpAddress",
-                "route53resolver:AssociateResolverRule",
-                "route53resolver:CreateResolverEndpoint",
-                "route53resolver:CreateResolverRule",
-                "route53resolver:DeleteResolverEndpoint",
-                "route53resolver:DeleteResolverRule",
-                "route53resolver:DisassociateResolverEndpointIpAddress",
-                "route53resolver:DisassociateResolverRule",
-                "route53resolver:GetResolverEndpoint",
-                "route53resolver:GetResolverRule",
-                "route53resolver:ListResolverEndpointIpAddresses",
-                "route53resolver:ListResolverEndpoints",
-                "route53resolver:ListResolverRuleAssociations",
-                "route53resolver:ListResolverRules",
-                "route53resolver:ListTagsForResource",
-                "route53resolver:UpdateResolverEndpoint",
-                "route53resolver:UpdateResolverRule",
-                "s3:AbortMultipartUpload",
-                "s3:CreateBucket",
-                "s3:DeleteBucket",
-                "s3:DeleteObject",
-                "s3:GetAccountPublicAccessBlock",
-                "s3:GetBucketAcl",
-                "s3:GetBucketOwnershipControls",
-                "s3:GetBucketPolicy",
-                "s3:GetBucketPolicyStatus",
-                "s3:GetBucketPublicAccessBlock",
-                "s3:GetObject",
-                "s3:GetObjectVersion",
-                "s3:GetBucketVersioning",
-                "s3:ListAccessPoints",
-                "s3:ListAccessPointsForObjectLambda",
-                "s3:ListAllMyBuckets",
-                "s3:ListBucket",
-                "s3:ListBucketMultipartUploads",
-                "s3:ListBucketVersions",
-                "s3:ListJobs",
-                "s3:ListMultipartUploadParts",
-                "s3:ListMultiRegionAccessPoints",
-                "s3:ListStorageLensConfigurations",
-                "s3:PutAccountPublicAccessBlock",
-                "s3:PutBucketAcl",
-                "s3:PutBucketPolicy",
-                "s3:PutBucketPublicAccessBlock",
-                "s3:PutObject",
-                "secretsmanager:CreateSecret",
-                "secretsmanager:DeleteSecret",
-                "secretsmanager:DescribeSecret",
-                "secretsmanager:GetSecretValue",
-                "secretsmanager:ListSecrets",
-                "secretsmanager:ListSecretVersionIds",
-                "secretsmanager:PutResourcePolicy",
-                "secretsmanager:TagResource",
-                "secretsmanager:UpdateSecret",
-                "sns:ListTopics",
-                "ssm:DescribeInstanceProperties",
-                "ssm:DescribeSessions",
-                "ssm:GetConnectionStatus",
-                "ssm:GetParameters",
-                "ssm:ListAssociations",
-                "ssm:ResumeSession",
-                "ssm:StartSession",
-                "ssm:TerminateSession"
-            ],
-            "Resource": "*"
-        }
-    ]
-}
+# Kiến trúc và luồng dữ liệu
 
-```
+### Sơ đồ kiến trúc RoomLedger
 
-#### Khởi tạo tài nguyên bằng CloudFormation
+**[CẦN CHÈN SƠ ĐỒ KIẾN TRÚC]** `![Kiến trúc RoomLedger trên AWS](/Internship-Report/images/5-Workshop/5.2-Architecture/architecture-vi.png)`
 
-Trong lab này, chúng ta sẽ dùng N.Virginia region (us-east-1).
+Hệ thống chạy hoàn toàn ở ap-southeast-2. Workshop chỉ dựng hai stack Storage và Security; các stack còn lại (Network, Data, Auth, Api, Workflow, Observability, Ai, Edge) được nêu ra để thấy phần bằng chứng nằm ở đâu trong tổng thể.
 
-Để chuẩn bị cho môi trường làm workshop, chúng ta deploy CloudFormation template sau (click link): [PrivateLinkWorkshop ](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/quickcreate?templateURL=https://s3.us-east-1.amazonaws.com/reinvent-endpoints-builders-session/Nested.yaml&stackName=PLCloudSetup). Để nguyên các lựa chọn mặc định.
+### Luồng bằng chứng
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack1.png)
+**[CẦN CHÈN SƠ ĐỒ]** `![Luồng bằng chứng RoomLedger](/Internship-Report/images/5-Workshop/5.2-Architecture/evidence-flow-vi.png)`
 
-+ Lựa chọn 2 mục acknowledgement 
-+ Chọn Create stack
+1. Trình duyệt tính SHA-256 của ảnh (base64, đúng 32 byte) và gửi cho API khi xin tải lên.
+2. API kiểm tra giá trị này rồi cấp presigned URL PUT, trong đó `x-amz-checksum-sha256` nằm trong chữ ký. S3 từ chối ngay file có checksum không khớp.
+3. Ảnh nằm ở bucket incoming (xóa sau 7 ngày). `photo-ingest` đưa ảnh vào hàng đợi SQS cho `photo-derive`, Lambda này tạo bản xem trước (HEIC sang JPEG, thumbnail, xóa GPS) cho bucket derived.
+4. Khi cả hai bên xác nhận, biên bản bị khóa và `evidence-seal` kiểm SHA-256 của ảnh gốc, chép sang bucket evidence (Object Lock, versioning, KMS), rồi kiểm lại SHA-256 của bản trong evidence.
+5. Nếu có ảnh sai hash, ảnh không được niêm phong và hệ thống ghi sự kiện kiểm toán `EvidenceHashMismatch`.
+6. CloudTrail ghi lại mọi thao tác đọc, ghi, xóa trên bucket evidence; GuardDuty theo dõi truy cập bất thường.
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack2.png)
+### Luồng đọc đồng hồ bằng AI
 
-Quá trình triển khai CloudFormation cần khoảng 15 phút để hoàn thành.
+- Ảnh đồng hồ kích hoạt một Step Functions state machine qua EventBridge.
+- Các bước: `meter-prepare`, `read-document` (gọi Bedrock Converse với Claude Haiku 5.5 qua inference profile `au.*`, thử lại 2 lần), `meter-persist` (ghi RDS, thử lại 3 lần, báo chủ nhà).
+- Kết quả AI bằng 0 luôn chuyển sang bước duyệt; khi AI lỗi, chỉ số chuyển sang `NEEDS_REVIEW` để chủ nhà nhập tay.
+- Lambda `notify` gửi email qua SES.
+- AiStack chưa được triển khai trong môi trường dev của nhóm, nên luồng này chưa chạy thật.
 
-![complete](/images/5-Workshop/5.2-Prerequisite/complete.png)
+### Tài nguyên của StorageStack
 
-+ 2 VPCs đã được tạo
+| Bucket | Mục đích | Cấu hình chính |
+| --- | --- | --- |
+| incoming | Ảnh vừa tải lên | Xóa sau 7 ngày, bật EventBridge, CORS cho phép PUT |
+| outbox | Sự kiện giữa các Lambda | Xóa sau 7 ngày, bật EventBridge |
+| evidence | Bằng chứng đã khóa | Versioning, Object Lock Governance (dev 1 ngày, các stage khác 365 ngày), SSE-KMS, RETAIN |
+| derived | Bản xem trước | Cấu hình mặc định |
 
-![vpcs](/images/5-Workshop/5.2-Prerequisite/vpcs.png)
+Mọi bucket chặn truy cập công khai, bắt buộc TLS và tắt ACL. Khóa KMS xoay hằng năm, luôn RETAIN và chỉ cho principal trong tài khoản dùng qua S3.
 
-+ 3 EC2s đã được tạo
+### Tài nguyên của SecurityStack
 
-![EC2](/images/5-Workshop/5.2-Prerequisite/ec2.png)
+| Thành phần | Cấu hình chính |
+| --- | --- |
+| Role `roomledger-{stage}-github-deploy` | Chỉ nhận token OIDC đúng repo và nhánh, phiên tối đa 1 giờ, chỉ được assume 3 role bootstrap của CDK |
+| CloudTrail | Một region, S3 data events (đọc và ghi) của bucket evidence, bật xác thực file log |
+| Bucket log CloudTrail | Riêng, chặn công khai, bắt buộc TLS, xóa sau 90 ngày |
+| GuardDuty | Detector kèm S3 Protection |
+| AWS Budgets | Ngân sách tháng, cảnh báo 20%, 50%, 80% (chi thực tế) và 100% (dự báo) qua SNS |
+
+Tên tài nguyên theo mẫu `roomledger-{stage}-{tên}`; bucket có hậu tố là ID tài khoản, ví dụ `roomledger-dev-evidence-<ACCOUNT_ID>`.
+
+### Luồng triển khai
+
+Mỗi PR đụng hạ tầng chạy build, test CDK và `cdk synth` trong GitHub Actions. Khi push vào `develop` hoặc `main`, bước deploy dùng role OIDC `roomledger-{stage}-github-deploy` và chạy `cdk deploy --all`; không có khóa AWS nào lưu trong GitHub. Bước deploy chỉ chạy khi repo đã có biến `AWS_DEPLOY_ROLE_ARN_DEV` (nhánh develop) hoặc `AWS_DEPLOY_ROLE_ARN_DEMO` (nhánh main). Role OIDC chỉ được assume ba role bootstrap của CDK, còn quyền thực tế khi CloudFormation chạy nằm ở `cfn-exec-role` (xem giới hạn ở mục 5.4).
+
+### Phương án phát triển
+
+- Thêm câu `Deny` cho quyền `s3:BypassGovernanceRetention` vào bucket policy của evidence, hoặc dùng chế độ Compliance ở môi trường thật.
+- Gắn WAF cho Cognito User Pool để che luồng đăng nhập.
+- Tự động hóa bộ kịch bản K1–K8 và chạy trong CI.
+- Thêm người nhận cho SNS topic cảnh báo.
