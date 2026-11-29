@@ -8,7 +8,7 @@ pre: " <b> 3.2. </b> "
 
 # Lambda in a VPC calling S3: why does the NAT Gateway bill go up even though the app never "goes to the internet"?
 
-**Original post (AWS Study Group):** [TO FILL: paste the Facebook post link for Blog 2]
+**Original post (AWS Study Group):** https://www.facebook.com/groups/660548818043427/?multi_permalinks=2353437465421212
 
 While working on a project with RDS, I attached Lambda to the VPC so it could reach the database in a private subnet. After that, the Lambda function calling S3 timed out, and the quickest fix I found was to add a NAT Gateway. Everything worked until I looked at the cost page and asked myself: my application only talks to S3 and DynamoDB, both AWS services, so why does that traffic have to pass through NAT and get charged? That question led me to VPC Endpoints, specifically the Gateway Endpoint.
 
