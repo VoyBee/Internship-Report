@@ -10,7 +10,7 @@ pre: " <b> 1.6. </b> "
 
 * Gia nhập nhóm và chuẩn bị môi trường làm việc cho dự án.
 * Tìm hiểu chi phí của Amazon S3, AWS Pricing Calculator và AWS KMS.
-* Viết nháp và hoàn thiện dần Blog 2.
+* Viết nháp và hoàn thiện dần Blog 3.
 
 ### Các công việc cần triển khai trong tuần này:
 
