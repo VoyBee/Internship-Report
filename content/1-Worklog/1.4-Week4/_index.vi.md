@@ -15,11 +15,11 @@ pre: " <b> 1.4. </b> "
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --------- | ------------ | --------------- | -------------- |
-| 2 | - Tìm hiểu Lambda | 05/10/2026 | 05/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html> |
-| 3 | - Tìm hiểu CloudWatch với Grafana | 06/10/2026 | 06/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GettingStarted.html> |
-| 4 | - Tìm hiểu về Recursive loop detection của Lambda | 07/10/2026 | 07/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html> |
-| 5 | - Tìm hiểu cách cho phép hàm Lambda truy cập tài nguyên trong Amazon VPC | 08/10/2026 | 08/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html> |
-| 6 | - Tìm hiểu cách cho phép truy cập Internet đối với các hàm Lambda được kết nối với VPC | 09/10/2026 | 09/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html> |
+| 2 | - Tìm hiểu Lambda <br>&emsp; + Tạo hàm Lambda đầu tiên | 05/10/2026 | 05/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html> |
+| 3 | - Tìm hiểu CloudWatch với Grafana <br>&emsp; + Metrics, log và alarm <br>&emsp; + Grafana | 06/10/2026 | 06/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GettingStarted.html> |
+| 4 | - Tìm hiểu về Recursive loop detection của Lambda <br>&emsp; + Cơ chế phát hiện vòng lặp đệ quy <br>&emsp; + SQS và SNS | 07/10/2026 | 07/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html> |
+| 5 | - Tìm hiểu cách cho phép hàm Lambda truy cập tài nguyên trong Amazon VPC <br>&emsp; + Subnet và Security Group <br>&emsp; + Truy cập tài nguyên riêng như cơ sở dữ liệu | 08/10/2026 | 08/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html> |
+| 6 | - Tìm hiểu cách cho phép truy cập Internet đối với các hàm Lambda được kết nối với VPC <br>&emsp; + NAT Gateway <br>&emsp; + VPC endpoint | 09/10/2026 | 09/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html> |
 
 ### Kết quả đạt được tuần 4:
 
