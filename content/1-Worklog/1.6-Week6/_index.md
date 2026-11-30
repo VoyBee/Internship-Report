@@ -16,7 +16,7 @@ pre: " <b> 1.6. </b> "
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | ---- | ---------- | --------------- | ------------------ |
-| 2 | - Draft and gradually finalize Blog 2 | 19/10/2026 | 19/10/2026 | |
+| 2 | - Draft and gradually finalize Blog 3 | 19/10/2026 | 19/10/2026 | |
 | 3 | - Meet and join the FPT Shareholders team | 20/10/2026 | 20/10/2026 | |
 | 4 | - Prepare the environment: <br> &emsp; + AWS account, AWS CLI v2 and AWS CDK CLI <br> &emsp; + Node.js LTS, .NET SDK 8 and Git | 21/10/2026 | 21/10/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html> <br> <https://docs.aws.amazon.com/cdk/v2/guide/getting-started.html> |
 | 5 | - Learn about Amazon S3 Pricing and the AWS Pricing Calculator | 22/10/2026 | 22/10/2026 | <https://aws.amazon.com/s3/pricing/> <br> <https://calculator.aws/#/> |
@@ -24,7 +24,7 @@ pre: " <b> 1.6. </b> "
 
 ### Week 6 Achievements:
 
-* Drafted Blog 2 and kept refining it.
+* Drafted Blog 3 and kept refining it.
 * Met and joined the FPT Shareholders team.
 * Finished preparing the working environment: AWS account, AWS CLI v2, AWS CDK CLI, Node.js LTS, .NET SDK 8 and Git.
 * Understood that AWS CDK is a tool for defining AWS infrastructure in a programming language and deploying it through AWS CloudFormation.
