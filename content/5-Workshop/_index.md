@@ -30,4 +30,3 @@ Key points of the architecture:
 5. [Test and monitor](5.5-test-monitor/)
 6. [Clean up](5.6-clean-up/)
 7. [Challenges and future work](5.7-challenges/)
-8. [Working product demo](5.8-demo/)
