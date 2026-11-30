@@ -16,7 +16,7 @@ pre: " <b> 1.6. </b> "
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --------- | ------------ | --------------- | -------------- |
-| 2 | - Viết nháp và hoàn thiện dần Blog 2 | 19/10/2026 | 19/10/2026 | |
+| 2 | - Viết nháp và hoàn thiện dần Blog 3 | 19/10/2026 | 19/10/2026 | |
 | 3 | - Gặp gỡ và gia nhập nhóm FPT Shareholders | 20/10/2026 | 20/10/2026 | |
 | 4 | - Chuẩn bị môi trường: <br> &emsp; + Tài khoản AWS, AWS CLI v2 và AWS CDK CLI <br> &emsp; + Node.js LTS, .NET SDK 8 và Git | 21/10/2026 | 21/10/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html> <br> <https://docs.aws.amazon.com/cdk/v2/guide/getting-started.html> |
 | 5 | - Tìm hiểu Amazon S3 Pricing và AWS Pricing Calculator | 22/10/2026 | 22/10/2026 | <https://aws.amazon.com/s3/pricing/> <br> <https://calculator.aws/#/> |
