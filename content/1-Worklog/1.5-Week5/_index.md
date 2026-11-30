@@ -15,10 +15,10 @@ pre: " <b> 1.5. </b> "
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | ---- | ---------- | --------------- | ------------------ |
-| 2 | - Learn about S3 | 12/10/2026 | 12/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html> |
-| 3 | - Learn about and manage Amazon S3 storage classes | 13/10/2026 | 13/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html> |
-| 4 | - Learn about Amazon S3 Lifecycle | 14/10/2026 | 14/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html> |
-| 5 | - Learn about Lifecycle configuration elements | 15/10/2026 | 15/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html> |
+| 2 | - Learn about S3 <br>&emsp; + Bucket <br>&emsp; + Object | 12/10/2026 | 12/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html> |
+| 3 | - Learn about and manage Amazon S3 storage classes <br>&emsp; + Storage classes <br>&emsp; + Choosing a class by access frequency and cost | 13/10/2026 | 13/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html> |
+| 4 | - Learn about Amazon S3 Lifecycle <br>&emsp; + Transitioning objects between storage classes <br>&emsp; + Considerations when transitioning | 14/10/2026 | 14/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html> |
+| 5 | - Learn about Lifecycle configuration elements <br>&emsp; + Rule and filter <br>&emsp; + Transition and expiration | 15/10/2026 | 15/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html> |
 | 6 | - Summarize what was learned during the week to outline Blog 3 | 16/10/2026 | 16/10/2026 | |
 
 ### Week 5 Achievements:
