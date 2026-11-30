@@ -10,9 +10,9 @@ Nhật ký công việc ghi lại quá trình thực tập của em trong chươ
 
 **Tuần 1:** [Làm quen với AWS và tìm hiểu về AWS tại nhà](1.1-week1/)
 
-**Tuần 2:** [Lên văn phòng và tham gia sự kiện lần đầu tiên tại AWS](1.2-week2/)
+**Tuần 2:** [EC2, VPC và IAM Role](1.2-week2/)
 
-**Tuần 3:** [EC2, VPC và IAM Role](1.3-week3/)
+**Tuần 3:** [Lần đầu than gia sự kiện ở AWS](1.3-week3/)
 
 **Tuần 4:** [Lambda và CloudWatch](1.4-week4/)
 
