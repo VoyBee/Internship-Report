@@ -24,7 +24,7 @@ pre: " <b> 1.5. </b> "
 ### Kết quả đạt được tuần 5:
 
 * Hiểu Amazon S3 là dịch vụ lưu trữ đối tượng (object storage), dữ liệu được lưu dưới dạng object trong bucket.
-* Hiểu các lớp lưu trữ của Amazon S3 (như S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 One Zone-IA và các lớp S3 Glacier) và biết chọn lớp phù hợp theo tần suất truy cập và chi phí.
+* Hiểu các lớp lưu trữ của Amazon S3 và nắm cơ bản về chọn lớp phù hợp theo tần suất truy cập và chi phí.
 * Hiểu S3 Lifecycle và các lưu ý khi chuyển (transition) đối tượng giữa các lớp lưu trữ:
   * Đối tượng chỉ chuyển theo hướng từ lớp lưu trữ nóng sang lớp lạnh hơn
   * Một số lớp lưu trữ có thời gian lưu tối thiểu và chi phí đi kèm
