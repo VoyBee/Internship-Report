@@ -10,7 +10,7 @@ pre: " <b> 1.6. </b> "
 
 * Join the team and prepare the working environment for the project.
 * Learn about Amazon S3 pricing, the AWS Pricing Calculator and AWS KMS.
-* Draft and gradually finalize Blog 2.
+* Draft and gradually finalize Blog 3.
 
 ### Tasks to be carried out this week:
 
