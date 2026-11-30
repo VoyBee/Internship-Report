@@ -24,7 +24,7 @@ pre: " <b> 1.3. </b> "
 ### Week 3 Achievements:
 
 * Finished the outline for Blog 1 about API Gateway.
-* Attended an AWS event for the first time: AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City (9:00, Floor 26).
+* Attended an AWS event for the first time: AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City (9:00, 26th Floor).
 * Understood AWS Budgets and Cost Explorer:
   * AWS Budgets is used to set cost or usage budgets and receive alerts when spending reaches or exceeds a threshold.
   * Cost Explorer is used to view and analyze costs and usage over time.
