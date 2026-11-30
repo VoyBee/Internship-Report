@@ -14,11 +14,11 @@ pre: " <b> 1.1. </b> "
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | ---- | ---------- | --------------- | ------------------ |
-| Mon | - Learn about AWS in Vietnam <br> - Read and take note of the internship unit's rules and regulations | 14/09/2026 | 14/09/2026 | <https://hcm-rules.awsfcaj.com/> |
-| Tue | - Create an FCAJ Portal account | 15/09/2026 | 15/09/2026 | <https://hcm-portal.awsfcaj.com/> |
-| Wed | - Create an AWS Free Tier account <br> - Learn about the AWS Console | 16/09/2026 | 16/09/2026 | <https://console.aws.amazon.com> |
-| Thu | - Learn the basic AWS services from the AWS Study Group YouTube channel | 17/09/2026 | 17/09/2026 | <https://www.youtube.com/@AWSStudyGroup> |
-| Fri | - Summarize the week's review content | 18/09/2026 | 18/09/2026 |   |
+| 2 | - Learn about AWS in Vietnam <br> - Read and take note of the internship unit's rules and regulations | 14/09/2026 | 14/09/2026 | <https://hcm-rules.awsfcaj.com/> |
+| 3 | - Create an FCAJ Portal account | 15/09/2026 | 15/09/2026 | <https://hcm-portal.awsfcaj.com/> |
+| 4 | - Create an AWS Free Tier account <br> - Learn about the AWS Console | 16/09/2026 | 16/09/2026 | <https://console.aws.amazon.com> |
+| 5 | - Learn the basic AWS services from the AWS Study Group YouTube channel | 17/09/2026 | 17/09/2026 | <https://www.youtube.com/@AWSStudyGroup> |
+| 6 | - Summarize the week's review content | 18/09/2026 | 18/09/2026 |   |
 
 ### Week 1 Achievements:
 
