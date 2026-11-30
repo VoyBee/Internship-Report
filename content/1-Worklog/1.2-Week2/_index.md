@@ -13,13 +13,13 @@ pre: " <b> 1.2. </b> "
 
 ### Tasks to be carried out this week:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
-| --- | --------- | ------------ | --------------- | -------------- |
-| 2 | - Lần đầu lên văn phòng, làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập | 21/09/2026 | 21/09/2026 | <https://hcm-rules.awsfcaj.com/> |
-| 3 | - Tìm hiểu cơ bản về IAM Role | 22/09/2026 | 22/09/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
-| 4 | - Tìm hiểu về dịch vụ EC2 | 23/09/2026 | 23/09/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html> |
-| 5 | - Tìm hiểu về dịch vụ VPC | 24/09/2026 | 24/09/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html> |
-| 6 | - Tìm hiểu về AWS CLI | 25/09/2026 | 25/09/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | ---- | ---------- | --------------- | ------------------ |
+| 2 | - First time at the office, getting acquainted with FCAJ members <br> - Read and take note of the internship unit's rules and regulations | 21/09/2026 | 21/09/2026 | <https://hcm-rules.awsfcaj.com/> |
+| 3 | - Learn the basics of IAM Role <br>&emsp; + Trust policy and permission policy <br>&emsp; + Temporary credentials <br>&emsp; + IAM Role versus IAM User | 22/09/2026 | 22/09/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
+| 4 | - Learn about the EC2 service <br>&emsp; + Instance type <br>&emsp; + AMI <br>&emsp; + Key pair and Security Group | 23/09/2026 | 23/09/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html> |
+| 5 | - Learn about the VPC service <br>&emsp; + Subnet <br>&emsp; + Route table <br>&emsp; + Gateways and endpoints | 24/09/2026 | 24/09/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html> |
+| 6 | - Learn about the AWS CLI <br>&emsp; + Installation <br>&emsp; + Configuring credentials and region | 25/09/2026 | 25/09/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html> |
 
 ### Week 2 Achievements:
 
