@@ -15,4 +15,4 @@ pre: " <b> 6. </b> "
 | 5 | **Giao tiếp** | ☐ | ☐ | ✅ | Em là 1 người có khả năng giao tiếp kém dẫn đến trao đổi với nhóm FPT Shareholders không thực sự hiểu quả và trình bày nội dung kỹ thuật qua 3 bài blog đăng trên nhóm AWS Study Group. |
 | 6 | **Làm việc nhóm** | ☐ | ☐ | ✅ | Gia nhập nhóm FPT Shareholders từ ngày 20/10/2026 và phối hợp thực hiện đồ án RoomLedger. |
 | 7 | **Tư duy giải quyết vấn đề** | ☐ | ✅ | ☐ | Phân tích giới hạn dung lượng của API Gateway và Lambda để đề xuất dùng S3 Presigned URL (Blog 1), và so sánh NAT Gateway với VPC endpoint khi Lambda trong VPC gọi S3 (Blog 2). |
-| 8 | **Đóng góp vào Workshop** | ☐ | ☐ | ✅ | Xây dựng Workshop cá nhân về bảo mật và lưu trữ bằng chứng của RoomLedger trên AWS (S3 Object Lock, KMS, GitHub OIDC), và em đã không có những đóng góp tích cực trong lúc hình thành và hoàn thiện Roomledger. |
+| 8 | **Đóng góp vào Workshop** | ☐ | ☐ | ✅ | Xây dựng Workshop về bảo mật và lưu trữ bằng chứng của RoomLedger trên AWS (S3 Object Lock, KMS, GitHub OIDC), và em đã không có những đóng góp tích cực trong lúc hình thành và hoàn thiện Roomledger. |
