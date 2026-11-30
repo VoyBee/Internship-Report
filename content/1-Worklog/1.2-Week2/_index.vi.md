@@ -16,10 +16,10 @@ pre: " <b> 1.2. </b> "
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --------- | ------------ | --------------- | -------------- |
 | 2 | - Lần đầu lên văn phòng, làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập | 21/09/2026 | 21/09/2026 | <https://hcm-rules.awsfcaj.com/> |
-| 3 | - Tìm hiểu cơ bản về IAM Role | 22/09/2026 | 22/09/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
-| 4 | - Tìm hiểu về dịch vụ EC2 | 23/09/2026 | 23/09/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html> |
-| 5 | - Tìm hiểu về dịch vụ VPC | 24/09/2026 | 24/09/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html> |
-| 6 | - Tìm hiểu về AWS CLI | 25/09/2026 | 25/09/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html> |
+| 3 | - Tìm hiểu cơ bản về IAM Role <br>&emsp; + Trust policy và permission policy <br>&emsp; + Thông tin xác thực tạm thời <br>&emsp; + Phân biệt IAM Role và IAM User | 22/09/2026 | 22/09/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
+| 4 | - Tìm hiểu về dịch vụ EC2 <br>&emsp; + Instance type <br>&emsp; + AMI <br>&emsp; + Key pair và Security Group | 23/09/2026 | 23/09/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html> |
+| 5 | - Tìm hiểu về dịch vụ VPC <br>&emsp; + Subnet <br>&emsp; + Route table <br>&emsp; + Gateway và endpoint | 24/09/2026 | 24/09/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html> |
+| 6 | - Tìm hiểu về AWS CLI <br>&emsp; + Cài đặt <br>&emsp; + Cấu hình thông tin xác thực và region | 25/09/2026 | 25/09/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html> |
 
 ### Kết quả đạt được tuần 2:
 
