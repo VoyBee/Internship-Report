@@ -18,7 +18,7 @@ pre: " <b> 1.3. </b> "
 | 2 | - Outline Blog 1 about API Gateway | 28/09/2026 | 28/09/2026 | |
 | 3 | - Attend the event AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City | 29/09/2026 | 29/09/2026 | |
 | 4 | - Learn about AWS Budgets and Cost Explorer | 30/09/2026 | 30/09/2026 | <https://000007.awsfcaj.com/> |
-| 5 | - Learn about API Gateway | 01/10/2026 | 01/10/2026 | <https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html> |
+| 5 | - Learn about API Gateway | 01/10/2026 | 01/10/2026 | <https://docs.aws.amazon.com/apigateway/latest/developerguide/getting-started.html> |
 | 6 | - Summarize the work completed during the week | 02/10/2026 | 02/10/2026 | |
 
 ### Week 3 Achievements:
