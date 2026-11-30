@@ -30,4 +30,3 @@ Trong workshop này, bạn triển khai toàn bộ hệ thống ở **ap-southea
 5. [Kiểm thử và giám sát](5.5-test-monitor/)
 6. [Dọn dẹp tài nguyên](5.6-clean-up/)
 7. [Khó khăn và hướng phát triển](5.7-challenges/)
-8. [Minh chứng sản phẩm chạy thực tế](5.8-demo/)
