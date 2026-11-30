@@ -1,58 +1,32 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
+date: 2026-11-30
 weight: 1
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Gia nhập nhóm và chuẩn bị môi trường làm việc cho dự án.
+* Tìm hiểu chi phí của Amazon S3, AWS Pricing Calculator và AWS KMS.
+* Viết nháp và hoàn thiện dần Blog 2.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --------- | ------------ | --------------- | -------------- |
+| 2 | - Viết nháp và hoàn thiện dần Blog 2 | 19/10/2026 | 19/10/2026 | |
+| 3 | - Gặp gỡ và gia nhập nhóm FPT Shareholders | 20/10/2026 | 20/10/2026 | |
+| 4 | - Chuẩn bị môi trường: <br> &emsp; + Tài khoản AWS, AWS CLI v2 và AWS CDK CLI <br> &emsp; + Node.js LTS, .NET SDK 8 và Git | 21/10/2026 | 21/10/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html> <br> <https://docs.aws.amazon.com/cdk/v2/guide/getting-started.html> |
+| 5 | - Tìm hiểu Amazon S3 Pricing và AWS Pricing Calculator | 22/10/2026 | 22/10/2026 | <https://aws.amazon.com/s3/pricing/> <br> <https://calculator.aws/#/> |
+| 6 | - Tìm hiểu về AWS Key Management Service (KMS) | 23/10/2026 | 23/10/2026 | <https://000033.awsfcaj.com/> |
 
 ### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Viết nháp Blog 2 và tiếp tục hoàn thiện.
+* Gặp gỡ và gia nhập nhóm FPT Shareholders.
+* Chuẩn bị xong môi trường làm việc: tài khoản AWS, AWS CLI v2, AWS CDK CLI, Node.js LTS, .NET SDK 8 và Git.
+* Hiểu AWS CDK là công cụ định nghĩa hạ tầng AWS bằng ngôn ngữ lập trình, rồi triển khai thông qua AWS CloudFormation.
+* Hiểu các yếu tố chính tính phí của Amazon S3 và biết dùng AWS Pricing Calculator để ước tính chi phí.
+* Hiểu AWS KMS dùng để tạo, quản lý và kiểm soát việc sử dụng khóa mã hóa, tích hợp với nhiều dịch vụ AWS như S3 để mã hóa dữ liệu.
