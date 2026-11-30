@@ -15,10 +15,10 @@ pre: " <b> 1.5. </b> "
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --------- | ------------ | --------------- | -------------- |
-| 2 | - Tìm hiểu S3 | 12/10/2026 | 12/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html> |
-| 3 | - Tìm hiểu và quản lý các lớp lưu trữ Amazon S3 | 13/10/2026 | 13/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html> |
-| 4 | - Tìm hiểu Amazon S3 Lifecycle | 14/10/2026 | 14/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html> |
-| 5 | - Tìm hiểu Lifecycle configuration elements | 15/10/2026 | 15/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html> |
+| 2 | - Tìm hiểu S3 <br>&emsp; + Bucket <br>&emsp; + Object | 12/10/2026 | 12/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html> |
+| 3 | - Tìm hiểu và quản lý các lớp lưu trữ Amazon S3 <br>&emsp; + Các lớp lưu trữ <br>&emsp; + Chọn lớp theo tần suất truy cập và chi phí | 13/10/2026 | 13/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html> |
+| 4 | - Tìm hiểu Amazon S3 Lifecycle <br>&emsp; + Chuyển (transition) đối tượng giữa các lớp lưu trữ <br>&emsp; + Các lưu ý khi chuyển lớp | 14/10/2026 | 14/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html> |
+| 5 | - Tìm hiểu Lifecycle configuration elements <br>&emsp; + Rule và filter <br>&emsp; + Transition và expiration | 15/10/2026 | 15/10/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html> |
 | 6 | - Tổng hợp nội dung đã tìm hiểu trong tuần để lên dàn ý cho Blog 3 | 16/10/2026 | 16/10/2026 | |
 
 ### Kết quả đạt được tuần 5:
