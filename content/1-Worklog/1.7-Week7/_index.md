@@ -32,4 +32,4 @@ pre: " <b> 1.7. </b> "
 * Understood the recommendation to use VPC endpoints to reach supported AWS services privately, without going through the Internet.
 * Started the personal Workshop.
 * Outlined and drafted Blog 2.
-* Attended the AWS First Cloud AI Journey Community Day 2026 event (9:00, Floor 26).
+* Attended the AWS First Cloud AI Journey Community Day 2026 event (9:00, 26th Floor).
