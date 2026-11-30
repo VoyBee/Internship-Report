@@ -15,4 +15,4 @@ pre: " <b> 6. </b> "
 | 5 | **Communication** | ☐ | ☐ | ✅ | I have weak communication skills, so my exchanges with the FPT Shareholders team were not really effective, and I presented technical content through 3 blog posts published in the AWS Study Group. |
 | 6 | **Teamwork** | ☐ | ☐ | ✅ | Joined the FPT Shareholders team on 20/10/2026 and worked together on the RoomLedger project. |
 | 7 | **Problem-solving skills** | ☐ | ✅ | ☐ | Analyzed the payload limits of API Gateway and Lambda to propose S3 Presigned URL (Blog 1), and compared NAT Gateway with VPC endpoints when a Lambda in a VPC calls S3 (Blog 2). |
-| 8 | **Contribution to the Workshop** | ☐ | ☐ | ✅ | Built a personal Workshop on securing and storing RoomLedger's evidence on AWS (S3 Object Lock, KMS, GitHub OIDC), and I did not make positive contributions while RoomLedger was being formed and completed. |
+| 8 | **Contribution to the Workshop** | ☐ | ☐ | ✅ | Built a Workshop on securing and storing RoomLedger's evidence on AWS (S3 Object Lock, KMS, GitHub OIDC), and I did not make positive contributions while RoomLedger was being formed and completed. |
