@@ -9,7 +9,7 @@ pre: " <b> 1.7. </b> "
 ### Mục tiêu tuần 7:
 
 * Tìm hiểu Amazon DynamoDB và VPC endpoint.
-* Bắt đầu làm Workshop cá nhân và viết nháp Blog 2.
+* Bắt đầu làm báo cáo cá nhân và viết nháp Blog 2.
 * Tham dự sự kiện AWS First Cloud AI Journey Community Day 2026.
 
 ### Các công việc cần triển khai trong tuần này:
@@ -30,6 +30,6 @@ pre: " <b> 1.7. </b> "
   * Là loại VPC endpoint dùng để truy cập Amazon S3 và Amazon DynamoDB từ VPC, lưu lượng đi trong mạng của AWS mà không qua Internet
   * Được khai báo trong route table của subnet
 * Hiểu khuyến nghị dùng VPC endpoint để truy cập các dịch vụ AWS được hỗ trợ một cách riêng tư, không cần đi qua Internet.
-* Bắt đầu thực hiện Workshop cá nhân.
+* Bắt đầu thực hiện báo cáo cá nhân.
 * Lên dàn ý và viết nháp Blog 2.
 * Tham dự sự kiện AWS First Cloud AI Journey Community Day 2026 (9:00, Tầng 26).
