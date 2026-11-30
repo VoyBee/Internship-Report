@@ -15,11 +15,11 @@ pre: " <b> 1.4. </b> "
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | ---- | ---------- | --------------- | ------------------ |
-| 2 | - Learn about Lambda | 05/10/2026 | 05/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html> |
-| 3 | - Learn about CloudWatch with Grafana | 06/10/2026 | 06/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GettingStarted.html> |
-| 4 | - Learn about Lambda's recursive loop detection | 07/10/2026 | 07/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html> |
-| 5 | - Learn how to give Lambda functions access to resources in an Amazon VPC | 08/10/2026 | 08/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html> |
-| 6 | - Learn how to enable Internet access for Lambda functions connected to a VPC | 09/10/2026 | 09/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html> |
+| 2 | - Learn about Lambda <br>&emsp; + Creating a first Lambda function | 05/10/2026 | 05/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html> |
+| 3 | - Learn about CloudWatch with Grafana <br>&emsp; + Metrics, logs and alarms <br>&emsp; + Grafana | 06/10/2026 | 06/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GettingStarted.html> |
+| 4 | - Learn about Lambda's recursive loop detection <br>&emsp; + How recursive loops are detected <br>&emsp; + SQS and SNS | 07/10/2026 | 07/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html> |
+| 5 | - Learn how to give Lambda functions access to resources in an Amazon VPC <br>&emsp; + Subnets and Security Groups <br>&emsp; + Reaching private resources such as databases | 08/10/2026 | 08/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html> |
+| 6 | - Learn how to enable Internet access for Lambda functions connected to a VPC <br>&emsp; + NAT Gateway <br>&emsp; + VPC endpoint | 09/10/2026 | 09/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html> |
 
 ### Week 4 Achievements:
 
