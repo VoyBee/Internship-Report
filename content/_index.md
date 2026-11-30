@@ -29,7 +29,7 @@ chapter: false
 &emsp; **Internship Duration:** From 14/09/2026 to 14/12/2026
 
 <p align="center">
-  <img src="/Internship-Report/images/IMG_6933.png" alt="Profile picture" width="220">
+  <img src="/Internship-Report/images/IMG_6933.png" alt="Profile picture" width="300">
 </p>
 
 ### Report Content
