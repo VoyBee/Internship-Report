@@ -19,8 +19,8 @@ pre: " <b> 1.6. </b> "
 | 2 | - Draft and gradually finalize Blog 3 | 19/10/2026 | 19/10/2026 | |
 | 3 | - Meet and join the FPT Shareholders team | 20/10/2026 | 20/10/2026 | |
 | 4 | - Prepare the environment: <br> &emsp; + AWS account, AWS CLI v2 and AWS CDK CLI <br> &emsp; + Node.js LTS, .NET SDK 8 and Git | 21/10/2026 | 21/10/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html> <br> <https://docs.aws.amazon.com/cdk/v2/guide/getting-started.html> |
-| 5 | - Learn about Amazon S3 Pricing and the AWS Pricing Calculator | 22/10/2026 | 22/10/2026 | <https://aws.amazon.com/s3/pricing/> <br> <https://calculator.aws/#/> |
-| 6 | - Learn about AWS Key Management Service (KMS) | 23/10/2026 | 23/10/2026 | <https://000033.awsfcaj.com/> |
+| 5 | - Learn about Amazon S3 Pricing and the AWS Pricing Calculator <br>&emsp; + What Amazon S3 charges for <br>&emsp; + Estimating costs with the AWS Pricing Calculator | 22/10/2026 | 22/10/2026 | <https://aws.amazon.com/s3/pricing/> <br> <https://calculator.aws/#/> |
+| 6 | - Learn about AWS Key Management Service (KMS) <br>&emsp; + Encryption keys <br>&emsp; + Integration with S3 and other AWS services | 23/10/2026 | 23/10/2026 | <https://000033.awsfcaj.com/> |
 
 ### Week 6 Achievements:
 
