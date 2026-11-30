@@ -29,7 +29,7 @@ chapter: false
 &emsp; **Thời gian thực tập:** Từ ngày 14/09/2026 đến ngày 14/12/2026
 
 <p align="center">
-  <img src="/Internship-Report/images/IMG_6933.png" alt="Ảnh đại diện" width="220">
+  <img src="/Internship-Report/images/IMG_6933.png" alt="Ảnh đại diện" width="300">
 </p>
 
 ### Nội dung báo cáo
