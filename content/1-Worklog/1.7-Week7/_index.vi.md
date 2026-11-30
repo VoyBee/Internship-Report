@@ -16,10 +16,10 @@ pre: " <b> 1.7. </b> "
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --------- | ------------ | --------------- | -------------- |
-| 2 | - Tìm hiểu Amazon DynamoDB | 26/10/2026 | 26/10/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html> |
-| 3 | - Tìm hiểu Gateway endpoint và Gateway endpoint cho Amazon DynamoDB | 27/10/2026 | 27/10/2026 | <https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html> <br> <https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-ddb.html> |
+| 2 | - Tìm hiểu Amazon DynamoDB <br>&emsp; + Table và item | 26/10/2026 | 26/10/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html> |
+| 3 | - Tìm hiểu Gateway endpoint và Gateway endpoint cho Amazon DynamoDB <br>&emsp; + Gateway endpoint <br>&emsp; + Gateway endpoint cho DynamoDB <br>&emsp; + Route table | 27/10/2026 | 27/10/2026 | <https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html> <br> <https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-ddb.html> |
 | 4 | - Bắt đầu làm Workshop cá nhân | 28/10/2026 | 28/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
-| 5 | - Tìm hiểu cách dùng VPC endpoint để truy cập các dịch vụ được hỗ trợ | 29/10/2026 | 29/10/2026 | <https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-startup-security-baseline/wkld-12.html> |
+| 5 | - Tìm hiểu cách dùng VPC endpoint để truy cập các dịch vụ được hỗ trợ <br>&emsp; + Truy cập dịch vụ AWS riêng tư qua VPC endpoint | 29/10/2026 | 29/10/2026 | <https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-startup-security-baseline/wkld-12.html> |
 | 6 | - Lên dàn ý và viết nháp Blog 2 | 30/10/2026 | 30/10/2026 | |
 | 7 | - Tham dự sự kiện AWS First Cloud AI Journey Community Day 2026 | 31/10/2026 | 31/10/2026 | |
 
