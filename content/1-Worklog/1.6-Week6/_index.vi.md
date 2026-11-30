@@ -24,7 +24,7 @@ pre: " <b> 1.6. </b> "
 
 ### Kết quả đạt được tuần 6:
 
-* Viết nháp Blog 2 và tiếp tục hoàn thiện.
+* Viết nháp Blog 3 và tiếp tục hoàn thiện.
 * Gặp gỡ và gia nhập nhóm FPT Shareholders.
 * Chuẩn bị xong môi trường làm việc: tài khoản AWS, AWS CLI v2, AWS CDK CLI, Node.js LTS, .NET SDK 8 và Git.
 * Hiểu AWS CDK là công cụ định nghĩa hạ tầng AWS bằng ngôn ngữ lập trình, rồi triển khai thông qua AWS CloudFormation.
