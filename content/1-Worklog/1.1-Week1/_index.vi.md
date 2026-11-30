@@ -18,7 +18,7 @@ pre: " <b> 1.1. </b> "
 | 3 | - Tạo tài khoản Portal FCAJ | 15/09/2026 | 15/09/2026 | <https://hcm-portal.awsfcaj.com/> |
 | 4 | - Tạo tài khoản AWS Free Tier <br> - Tìm hiểu về AWS Console | 16/09/2026 | 16/09/2026 | <https://console.aws.amazon.com> |
 | 5 | - Học về các dịch vụ cơ bản của AWS từ kênh YouTube AWS Study Group | 17/09/2026 | 17/09/2026 | <https://www.youtube.com/@AWSStudyGroup> |
-| 6 | - Tổng hợp nội dung ôn tập trong tuần | 18/09/2026 | 18/09/2026 | - |
+| 6 | - Tổng hợp nội dung ôn tập trong tuần | 18/09/2026 | 18/09/2026 |  |
 
 ### Kết quả đạt được tuần 1:
 
