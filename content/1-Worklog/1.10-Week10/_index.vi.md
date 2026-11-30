@@ -1,6 +1,6 @@
 ---
 title: "Worklog Tuần 10"
-date: 2026-11-16
+date: 2026-11-30
 weight: 1
 chapter: false
 pre: " <b> 1.10. </b> "
