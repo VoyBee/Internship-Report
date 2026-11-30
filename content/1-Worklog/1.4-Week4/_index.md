@@ -1,57 +1,32 @@
 ---
 title: "Week 4 Worklog"
-date: 2024-01-01
+date: 2026-11-30
 weight: 1
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 4 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Learn AWS Lambda and related configurations: recursive loop detection, VPC connection, Internet access.
+* Learn monitoring with Amazon CloudWatch and Grafana.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | ---- | ---------- | --------------- | ------------------ |
+| 2 | - Learn about Lambda | 05/10/2026 | 05/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html> |
+| 3 | - Learn about CloudWatch with Grafana | 06/10/2026 | 06/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GettingStarted.html> |
+| 4 | - Learn about Lambda's recursive loop detection | 07/10/2026 | 07/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html> |
+| 5 | - Learn how to give Lambda functions access to resources in an Amazon VPC | 08/10/2026 | 08/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html> |
+| 6 | - Learn how to enable Internet access for Lambda functions connected to a VPC | 09/10/2026 | 09/10/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html> |
 
 ### Week 4 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Understood that AWS Lambda is a service that runs code without managing servers, and learned the basic steps to create and run a first Lambda function.
+* Understood that Amazon CloudWatch is used to collect and monitor metrics, logs and alarms of AWS resources, and that Grafana can be used to visualize CloudWatch data.
+* Understood Lambda's recursive loop detection:
+  * Lambda can detect and stop recursive loops between a Lambda function and some services such as SQS and SNS
+  * It helps avoid uncontrolled repeated invocations that cause unnecessary cost
+* Understood how to give a Lambda function access to resources in an Amazon VPC: attach the function to the VPC's subnets and Security Group to reach private resources such as databases.
+* Understood that a Lambda function connected to a VPC does not automatically have Internet access, and needs extra configuration to reach the Internet or AWS services.
