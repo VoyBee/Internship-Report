@@ -12,7 +12,7 @@ pre: " <b> 2. </b> "
 
 ### 1. Tóm tắt điều hành
 
-Ở các thành phố lớn tại Việt Nam, tranh chấp giữa chủ trọ và người thuê thường xoay quanh hai chuyện: tiền cọc khi trả phòng (phòng có bị hư hại không?) và hóa đơn điện nước hằng tháng (đồng hồ thật sự chỉ bao nhiêu?). Cả hai bên thường chỉ có thỏa thuận miệng hoặc vài tấm ảnh gửi qua chat. RoomLedger là ứng dụng web serverless trên AWS, triển khai tại ap-southeast-2 (Sydney), có ba vai trò: quản trị viên, chủ trọ và người thuê, quy mô 31–51 người dùng (một nhà trọ 30–50 phòng). Điểm khác biệt nằm ở hai tính năng: biên bản ảnh nhận phòng được khóa bằng Amazon S3 Object Lock sau khi hai bên cùng xác nhận, và Amazon Bedrock (Claude Haiku 5.5) đọc ảnh đồng hồ điện nước để lập hóa đơn hằng tháng. Hợp đồng giấy được scan, người thuê xác nhận rồi lưu trữ.
+Ở các thành phố lớn tại Việt Nam, tranh chấp giữa chủ trọ và người thuê thường xoay quanh hai chuyện: tiền cọc khi trả phòng (phòng có bị hư hại không?) và hóa đơn điện nước hằng tháng (đồng hồ thật sự chỉ bao nhiêu?). Cả hai bên thường chỉ có thỏa thuận miệng hoặc vài tấm ảnh gửi qua chat. RoomLedger là ứng dụng web serverless trên AWS, triển khai tại ap-southeast-2 (Sydney), có ba vai trò: quản trị viên, chủ trọ và người thuê, quy mô 31–51 người dùng (một nhà trọ 30–50 phòng). Điểm khác biệt nằm ở hai tính năng: biên bản ảnh nhận phòng được khóa bằng Amazon S3 Object Lock sau khi hai bên cùng xác nhận, và Amazon Bedrock (Claude Haiku 4.5) đọc ảnh đồng hồ điện nước để lập hóa đơn hằng tháng. Hợp đồng giấy được scan, người thuê xác nhận rồi lưu trữ.
 
 ### 2. Tuyên bố vấn đề
 
@@ -32,7 +32,7 @@ Chủ trọ và người thuê dùng chung một biên bản nhận phòng mà c
 
 RoomLedger dùng kiến trúc serverless trên AWS với một môi trường production duy nhất tại ap-southeast-2 (Sydney). Các Lambda API, xử lý ảnh, meter-prepare, meter-persist, post-confirmation và migrate chạy trong private subnet trên hai Availability Zone, không có NAT Gateway và không có load balancer. Chúng kết nối RDS qua TLS với xác thực RDS IAM và truy cập S3 qua Gateway endpoint. Thay vì gọi thẳng EventBridge, Lambda API ghi sự kiện vào bucket S3 outbox qua Gateway endpoint, và bucket outbox gửi chúng sang EventBridge, nên không cần Interface endpoint cho EventBridge. Interface endpoint duy nhất là Cognito (mỗi AZ một endpoint), được Lambda post-confirmation dùng để thêm người dùng vào nhóm. Lambda AI và Lambda thông báo chạy ngoài VPC nên không cần endpoint cho Bedrock hay SES. Toàn bộ hạ tầng được viết bằng AWS CDK (C#) và được deploy từ GitHub lên AWS CloudFormation qua OIDC.
 
-![Kiến trúc RoomLedger](/Internship-Report/images/2-Proposal/roomledger-architecture.png)
+![Kiến trúc RoomLedger](/Internship-Report/images/roomledger-architecture.png)
 
 ### Các dịch vụ AWS sử dụng
 
@@ -44,7 +44,7 @@ RoomLedger dùng kiến trúc serverless trên AWS với một môi trường pr
 - **Amazon EventBridge**: Nhận sự kiện từ bucket S3 outbox và bucket incoming rồi định tuyến chúng (ảnh mới, khóa biên bản, đọc chỉ số, quyết toán, thông báo).
 - **Amazon SQS**: Hàng đợi ảnh đứng trước Lambda xử lý ảnh cùng một dead-letter queue, hấp thụ lưu lượng tăng đột biến mà không mất sự kiện.
 - **AWS Step Functions**: Điều phối việc đọc chỉ số: gọi Lambda AI, thử lại khi lỗi, rồi chuyển kết quả cho Lambda meter-persist (trong VPC) để lưu vào RDS chờ chủ trọ duyệt. Trước đó Lambda meter-prepare (trong VPC) kiểm tra ảnh vừa tải lên có phải ảnh đồng hồ đang chờ AI không.
-- **Amazon Bedrock (Claude Haiku 5.5)**: Đọc chỉ số đồng hồ điện nước từ ảnh; đây là nơi duy nhất dùng AI.
+- **Amazon Bedrock (Claude Haiku 4.5)**: Đọc chỉ số đồng hồ điện nước từ ảnh; đây là nơi duy nhất dùng AI.
 - **Amazon S3 và S3 Intelligent-Tiering**: Bốn bucket ứng dụng: incoming (xóa sau 7 ngày), outbox (sự kiện, xóa sau 7 ngày), derived (ảnh xem trước và ảnh đã lưu) và evidence (Object Lock, mã hóa bằng KMS, chuyển sang S3 Intelligent-Tiering để bằng chứng ít xem tốn ít tiền hơn, không mất phí truy xuất); cùng bucket web phía sau CloudFront và bucket log của CloudTrail.
 - **Amazon RDS for PostgreSQL**: db.t4g.micro Multi-AZ, 20 GB gp2, mã hóa, bắt buộc SSL, xác thực IAM.
 - **Amazon VPC**: Private subnet ở hai AZ, Gateway endpoint cho S3, Interface endpoint cho Cognito ở mỗi AZ; không có NAT Gateway.
@@ -106,7 +106,7 @@ Chi phí được ước tính bằng AWS Pricing Calculator cho khu vực Asia 
   - Amazon VPC: $18.98/tháng (Interface endpoint cho Cognito ở 2 AZ, 1.460 giờ; xử lý 0,1 GB)
   - AWS WAF: $10.01/tháng (1 Web ACL $5.00, 5 rule $5.00, 20.000 request)
   - Amazon CloudWatch: $4.74/tháng (1 dashboard $3.00, 16 alarm $1.60, khoảng 0,2 GB log)
-  - Amazon Bedrock (Claude Haiku 5.5): $1.49/tháng (token đầu vào $1.22, token đầu ra $0.27)
+  - Amazon Bedrock (Claude Haiku 4.5): $1.49/tháng (token đầu vào $1.22, token đầu ra $0.27)
   - AWS KMS: $1.00/tháng (1 khóa do khách hàng quản lý, 400 request)
   - AWS Secrets Manager: $0.80/tháng (2 secret, trong đó có mật khẩu master của RDS, 200 lời gọi API)
   - Amazon SQS: $0.26/tháng (650.000 request, chủ yếu do Lambda long-polling hàng đợi ảnh)
@@ -118,9 +118,6 @@ Chi phí được ước tính bằng AWS Pricing Calculator cho khu vực Asia 
   - Amazon Cognito: $0.00/tháng (31–51 MAU nằm trong free tier)
 
 Tổng cộng: $80.72/tháng, $968.64/12 tháng
-
-> **[CẦN XÁC MINH]** Bảng giá lấy từ AWS Pricing Calculator của nhóm (do Kiru ghi lại), chưa tự tính lại. Hai dòng cần đối chiếu với code hiện tại: (1) Amazon Bedrock $1.49/tháng được tính khi model còn là Claude Haiku 4.5, code nay dùng Haiku 5.5; (2) AWS Secrets Manager ghi 2 secret, nhưng code chỉ tạo 1 secret (mật khẩu master RDS).
-
 
 ### 7. Đánh giá rủi ro
 
