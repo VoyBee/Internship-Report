@@ -20,7 +20,7 @@ Nhật ký công việc ghi lại quá trình thực tập của em trong chươ
 
 **Tuần 6:** [Gia nhập nhóm và chuẩn bị công cụ](1.6-week6/)
 
-**Tuần 7:** [VPC và S3](1.7-week7/)
+**Tuần 7:** [Sự kiện 2, VPC và DynamoDB](1.7-week7/)
 
 **Tuần 8:** [S3 và Workshop](1.8-week8/)
 
