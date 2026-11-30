@@ -10,11 +10,11 @@ This worklog records my internship in the AWS First Cloud AI Journey program (14
 
 **Week 1:** [Getting familiar with AWS and learning AWS at home](1.1-week1/)
 
-**Week 2:** [Going to the office and attending the first event at AWS](1.2-week2/)
+**Week 2:** [EC2, VPC and IAM Role](1.2-week2/)
 
-**Week 3:** [EC2, VPC and IAM Role](1.3-week3/)
+**Week 3:** [Attending an AWS event for the first time](1.3-week3/)
 
-**Week 4:** [Lambda, CloudWatch and KMS](1.4-week4/)
+**Week 4:** [Lambda and CloudWatch](1.4-week4/)
 
 **Week 5:** [S3 and CloudFront](1.5-week5/)
 
