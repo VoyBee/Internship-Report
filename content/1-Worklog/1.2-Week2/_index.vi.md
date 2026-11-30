@@ -17,8 +17,8 @@ pre: " <b> 1.2. </b> "
 | --- | --------- | ------------ | --------------- | -------------- |
 | 2 | - Lần đầu lên văn phòng, làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập | 21/09/2026 | 21/09/2026 | <https://hcm-rules.awsfcaj.com/> |
 | 3 | - Tìm hiểu cơ bản về IAM Role | 22/09/2026 | 22/09/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
-| 4 | - Tìm hiểu về dịch vụ EC2 | 23/09/2026 | 23/09/2026 | <https://000004.awsfcaj.com/> |
-| 5 | - Tìm hiểu về dịch vụ VPC | 24/09/2026 | 24/09/2026 | <https://000003.awsfcaj.com/> |
+| 4 | - Tìm hiểu về dịch vụ EC2 | 23/09/2026 | 23/09/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html> |
+| 5 | - Tìm hiểu về dịch vụ VPC | 24/09/2026 | 24/09/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html> |
 | 6 | - Tìm hiểu về AWS CLI | 25/09/2026 | 25/09/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html> |
 
 ### Kết quả đạt được tuần 2:
